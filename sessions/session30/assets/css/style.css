@@ -13,6 +13,10 @@ letter-spacing: 2px;
 .text-color{
 color: #72AEC8;
 }
+button{
+    border: none;
+    padding: 0;
+}
 
 /* hero-section */
 .hero-section{

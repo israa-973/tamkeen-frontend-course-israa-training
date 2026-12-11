@@ -1,0 +1,22 @@
+.products > h3 {
+     color:rgb(3, 143, 97);
+    }
+.products  { 
+    color:rgb(1, 74, 116);
+    
+
+}
+.products > div {
+    display:flex;
+justify-content:space-between;
+text-align:left;
+gap:10px;
+}
+
+.products > div > div {
+    background-color:rgb(1, 74, 116);
+    color:white;
+    padding:10px;
+    border-radius:5px;
+    width:100%;
+}

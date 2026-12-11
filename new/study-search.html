@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
+  <style>
+    label {
+      color: #460879;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <div class="container">
+      <form id="searchForm" class="row align-items-end g-3 mt-5 mb-5">
+        <div class="col-md-3">
+          <label for="search" class="form-label">بحث</label>
+          <input type="text" class="form-control" id="search" placeholder="ابحث عن منتج..." />
+        </div>
+        <div class="col-md-3">
+          <label for="sort" class="form-label">فرز عن طريق</label>
+          <select id="sort" class="form-select">
+            <option value="title">عنوان المنتج</option>
+            <option value="price">سعر المنتج</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="order" class="form-label">الترتيب</label>
+          <select id="order" class="form-select">
+            <option value="asc">تصاعدي</option>
+            <option value="desc">تنازلي</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary w-100">تطبيق</button>
+        </div>
+      </form>
+
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <button class="btn btn-primary" id="prevBtn" disabled>السابق</button>
+          <span id="paginationInfo"></span>
+          <button class="btn btn-primary" id="nextBtn">التالي</button>
+          <div id="pageNumbers" class="mt-2"></div>
+        </div>
+        <div class="col-lg-6">
+          <select id="limitSelect" class="form-select">
+            <option value="10">10 عناصر</option>
+            <option value="20">20 عنصر</option>
+            <option value="30" selected>30 عنصر</option>
+            <option value="40">40 عنصر</option>
+            <option value="50">50 عنصر</option>
+          </select>
+        </div>
+      </div>
+
+
+
+      <div class="row">
+        <div class="col-12" id="stats">
+
+        </div>
+      </div>
+      <div class="row g-3" id="products"></div>
+    </div>
+  </div>
+
+
+  <script>
+    let limit = 30;
+    let skip = 0;
+    let current_page = 1;
+    let total_pages = 0;
+
+    let searchForm = document.getElementById("searchForm");
+    let searchInput = document.getElementById("search");
+    let sort = document.getElementById("sort");
+    let order = document.getElementById("order");
+    let limitSelect = document.getElementById("limitSelect");
+    let prevBtn = document.getElementById("prevBtn");
+    let nextBtn = document.getElementById("nextBtn");
+    let paginationInfo = document.getElementById("paginationInfo");
+    let pageNumbers = document.getElementById("pageNumbers");
+    let stats = document.getElementById("stats");
+    let productsDiv = document.getElementById("products");
+
+    async function callAPI() {
+      let url = `https://dummyjson.com/products/search?q=${searchInput.value}&sortBy=${sort.value}&order=${order.value}&limit=${limit}&skip=${skip}`;
+      let response = await fetch(url);
+      let data = await response.json();
+
+      total_pages = Math.ceil(data.total / limit);
+      paginationInfo.textContent = ` ${current_page} صفحة من ${total_pages} صفحات`;
+      prevBtn.disabled = current_page === 1;
+      nextBtn.disabled = current_page === total_pages;
+
+      productsDiv.innerHTML = "";
+      pageNumbers.innerHTML = "";
+      
+      pageNumbers.innerHTML = "";
+
+let lastVisiblePage = Math.min(current_page + 2 , total_pages);
+
+for (let i = current_page; i <= lastVisiblePage; i++) {
+  let pageButton = document.createElement("button");
+
+  pageButton.textContent = i;
+  pageButton.className = "btn btn-outline-primary mx-1 page-btn";
+
+  if (i === current_page) {
+    pageButton.className = "btn btn-primary mx-1 page-btn";
+  }
+
+  pageButton.addEventListener("click", () => {
+    current_page = i;
+    skip = (current_page - 1) * limit;
+    callAPI();
+  });
+
+  pageNumbers.appendChild(pageButton);
+}
+
+if (lastVisiblePage + 1 < total_pages) {
+  let dots = document.createElement("span");
+  dots.textContent = "...";
+  pageNumbers.appendChild(dots);
+}
+if (lastVisiblePage < total_pages) {
+  let lastPageButton = document.createElement("button");
+  lastPageButton.textContent = total_pages;
+  lastPageButton.className = "btn btn-outline-primary mx-1 page-btn";
+
+  lastPageButton.addEventListener("click", () => {
+    current_page = total_pages;
+    skip = (current_page - 1) * limit;
+    
+    callAPI();
+  });
+  
+  let lastBtn = document.createElement("button");
+
+lastBtn.textContent = "Last";
+
+lastBtn.className = "btn btn-outline-secondary mx-1";
+
+lastBtn.addEventListener("click", () => {
+  current_page = total_pages;
+  skip = (current_page - 1) * limit;
+  callAPI();
+});
+
+  pageNumbers.appendChild(lastPageButton);
+  pageNumbers.appendChild(lastBtn);
+}
+      data.products.forEach((product) => {
+        productsDiv.innerHTML += `
+    <div class="col-3 mb-3 border p-2 rounded text-center bg-light shadow-sm">
+      <img src="${product.thumbnail}" class="img-fluid">
+      ${product.title} - ${product.price}
+    </div>
+  `;
+      });
+      console.log(data);
+      console.log(data.total);
+      console.log(data.products.length);
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      skip = 0;
+      current_page = 1;
+      callAPI();
+    });
+
+    limitSelect.addEventListener("change", () => {
+      skip = 0;
+      current_page = 1;
+      limit = limitSelect.value;
+      callAPI();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (current_page > 1) {
+        current_page--;
+        skip = (current_page - 1) * limit;
+        callAPI();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current_page < total_pages) {
+        current_page++;
+        skip = (current_page - 1) * limit;
+        callAPI();
+      }
+    });
+
+
+
+
+
+    callAPI();
+  </script>
+  <!-- <script>
+        let product = {
+            name: "bag",
+            price: 50,
+            rating: 4.9
+        };
+        console.log(product);
+        console.log(product.name, product.price, product.rating);
+        console.log(product.price);
+        console.log(product.rating);
+
+        let products = [
+            {
+                name: "car",
+                price: 60,
+                rating: 5
+            },
+            {
+                name: "mobile",
+                price: 30,
+                rating: 4.3
+            },
+            {
+                name: "home",
+                price: 90,
+                rating: 4.4
+            }
+        ]
+        console.log(products[0]);
+         console.log(products[1]);
+         console.log(products[2]);
+         let myFunction1 = function(item, index) {
+            console.log(item);
+        }
+        let myFunction2 = (item, index) => {
+            console.log(item);
+        };
+        products.forEach((item, index) => {
+            console.log(item);
+        });
+        products.forEach(function(item, index) {
+            console.log(item);
+        });
+        products.forEach(myFunction);
+
+        function myFunction(item, index) {
+            console.log(item);
+        }
+
+        products.forEach(myFunction1);
+
+        
+
+        products.forEach(myFunction2);
+
+        
+let currentPage = 3;
+let totalProducts = 10;
+let pageSize = 4;
+
+
+function sortProducts(products,sortBy) {
+    let result = [...products];
+    if (sortBy === "price-asc"){
+        result.sort((a,b) =>
+    a.price-b.price);
+    } else if (sortBy === "price-desc"){
+        result.sort((a,b) => 
+    b.sort-a.sort);
+    }
+    return result;
+}
+console.log(sortProducts(products, "price-desc"))
+
+
+
+
+
+        
+function getProducts(products,search,category) {
+    let result = [...products];
+    result= result.filter((products)=>{
+        return products.name.toLowerCase().includes(search.toLowerCase());
+    });
+    result= result.filter((products)=>{
+        return category === "all" || products.category === category; 
+    });
+    return result;
+}
+
+        
+
+    </script> -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>
