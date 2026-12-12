@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
+import ProductCard from './ProductCard/ProductCard';
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -15,7 +16,7 @@ import {
   Spinner,
 } from "react-bootstrap";
 
-import ProductCard from "./ProductCard/ProductCard";
+
 import Cart from "./ProductCard/Cart";
 import "./PopularProducts.css";
 
@@ -25,13 +26,17 @@ const categories = [
   { name: "Tablets", value: "tablets" },
 ];
 
-const PopularProducts = () => {
+const PopularProducts = ({
+  cart,
+  onAddToCart,
+  onChangeQuantity,
+  onRemoveFromCart,
+}) => {
   const [products, setProducts] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [category, setCategory] = useState("laptops");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [cart, setCart] = useState([]);
 
   useEffect(() => {
     let ignore = false;
@@ -120,35 +125,44 @@ const PopularProducts = () => {
 
   return (
     <Container className="py-4">
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <h2 className="mb-0">Popular products</h2>
+     <Row className="align-items-center g-3 mb-4">
+  <Col xs={12} lg={4}>
+    <h2 className="section-title mb-0">Popular products</h2>
+  </Col>
 
-        <Dropdown autoClose="outside" align="end">
-          <Dropdown.Toggle variant="primary" id="cart-dropdown">
-            Cart ({totalQuantity})
-          </Dropdown.Toggle>
-
-          <Dropdown.Menu className="cart-dropdown-menu p-3">
-            <Cart
-              cart={cart}
-              onRemoveFromCart={handleRemoveFromCart}
-              onChangeQuantity={handleChangeQuantity}
-            />
-          </Dropdown.Menu>
-        </Dropdown>
-      </div>
-
-      <div className="d-flex flex-wrap gap-2 mb-3">
+  <Col xs={12} lg={8}>
+    <div className="categories-bar">
+      <div className="categories-list">
         {categories.map((item) => (
           <Button
             key={item.value}
-            variant={category === item.value ? "primary" : "outline-primary"}
+            type="button"
+            className={`btns-categories ${
+              category === item.value ? "active" : ""
+            }`}
             onClick={() => setCategory(item.value)}
           >
             {item.name}
           </Button>
         ))}
       </div>
+
+      <Dropdown autoClose="outside" align="end">
+        <Dropdown.Toggle className="cart-toggle" id="cart-dropdown">
+          Cart ({totalQuantity})
+        </Dropdown.Toggle>
+
+        <Dropdown.Menu className="cart-dropdown-menu p-3">
+          <Cart
+  cart={cart}
+  onRemoveFromCart={onRemoveFromCart}
+  onChangeQuantity={onChangeQuantity}
+/>
+        </Dropdown.Menu>
+      </Dropdown>
+    </div>
+  </Col>
+</Row>
 
       <input
         type="text"
@@ -174,6 +188,7 @@ const PopularProducts = () => {
       {!loading && !error && (
         <Swiper
           key={`${category}-${searchQuery}`}
+          className="popular-swiper"
           modules={[Pagination]}
           pagination={{ clickable: true }}
           spaceBetween={16}
@@ -185,12 +200,12 @@ const PopularProducts = () => {
                 {page.map((product) => (
                   <Col key={product.id}>
                     <ProductCard
-                      product={product}
-                      onAddToCart={handleAddToCart}
-                      cartItem={cart.find((item) => item.id === product.id)}
-                      onChangeQuantity={handleChangeQuantity}
-                      onRemoveFromCart={handleRemoveFromCart}
-                    />
+  product={product}
+  onAddToCart={onAddToCart}
+  cartItem={cart.find((item) => item.id === product.id)}
+  onChangeQuantity={onChangeQuantity}
+  onRemoveFromCart={onRemoveFromCart}
+/>
                   </Col>
                 ))}
               </Row>

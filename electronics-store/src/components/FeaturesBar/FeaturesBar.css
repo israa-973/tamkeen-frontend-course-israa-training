@@ -1,0 +1,34 @@
+.features-bar {
+  padding: 28px 24px;
+  background-color: #e4f1fb;
+  border-radius: 20px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.feature-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  font-size: 40px;
+}
+
+.feature-title {
+  margin: 0 0 4px;
+  color: var(--primary-color);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feature-text {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 13px;
+}

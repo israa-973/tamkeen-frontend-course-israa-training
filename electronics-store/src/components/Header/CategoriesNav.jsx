@@ -10,15 +10,16 @@ const CategoriesNav = () => {
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
           <Nav className="me-auto">
-            <Nav.Link href="#">Home</Nav.Link>
+            <Nav.Link href="/">Home</Nav.Link>
             <NavDropdown title="Catalog" id="catalog-dropdown">
               <NavDropdown.Item href="#">Laptops</NavDropdown.Item>
               <NavDropdown.Item href="#">Cameras</NavDropdown.Item>
             </NavDropdown>
             <Nav.Link href="#">Blog</Nav.Link>
             <NavDropdown title="Pages" id="pages-dropdown">
-              <NavDropdown.Item href="#">About us</NavDropdown.Item>
-              <NavDropdown.Item href="#">Contact</NavDropdown.Item>
+              <NavDropdown.Item href="./pages/ProductsPage">Products</NavDropdown.Item>
+              <NavDropdown.Item href="./pages/ProductDetailsPage">ProductDetails</NavDropdown.Item>
+              <NavDropdown.Item href="./pages/CartPage">Cart</NavDropdown.Item>
             </NavDropdown>
             <Nav.Link href="#">About us</Nav.Link>
           </Nav>

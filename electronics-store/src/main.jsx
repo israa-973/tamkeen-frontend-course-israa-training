@@ -6,9 +6,12 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import './index.css'
 import App from './App.jsx'
+import { BrowserRouter } from "react-router";
 
 createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
   <StrictMode>
-    <App />
-  </StrictMode>,
+  <App />
+  </StrictMode>
+</BrowserRouter>
 )

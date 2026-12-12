@@ -20,6 +20,21 @@ const ProductCard = ({
 }) => {
   const [isFavorite, setIsFavorite] = useState(false);
 
+  const renderStars = (rating) => {
+  const filledStars = Math.round(rating);
+
+  return (
+    <span aria-label={`Rating: ${rating} out of 5`}>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <StarFill
+          key={star}
+          color={star <= filledStars ? "#EDA415" : "#d5d5d5"}
+        />
+      ))}
+    </span>
+  );
+};
+
   return (
     <Card className="product-card h-100">
       <Button
@@ -45,11 +60,7 @@ const ProductCard = ({
 
           <Card.Text className="product-price">${product.price}</Card.Text>
 
-          <span className="rating-stars" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <StarFill key={star} />
-            ))}
-          </span>
+          <div>{renderStars(product.rating)}</div>
         </div>
 
         <div className="product-actions">

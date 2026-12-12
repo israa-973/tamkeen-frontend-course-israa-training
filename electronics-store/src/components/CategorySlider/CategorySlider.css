@@ -13,7 +13,7 @@
 
 }
 
-.swiper-navigation-icon{
+.category-slider .swiper-navigation-icon{
     color: var(--primary-color);
     background-color: #dfdddd;
     border-radius: 50%;
@@ -56,6 +56,6 @@ background-color: transparent;
 
 .swiper-pagination {
   width: 100px !important;
-  left: 150px !important;
-  bottom: 100px !important;
+  left: calc(50% - 50px) !important;
+  bottom: 50px !important;
 }
