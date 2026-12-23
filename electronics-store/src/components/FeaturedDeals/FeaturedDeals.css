@@ -38,8 +38,7 @@
 
 /* Text */
 .featured-product-info {
-  flex: 1;
-  min-width: 0;
+
 }
 
 .featured-main-card h3,
@@ -60,15 +59,11 @@
   gap: 16px;
 }
 
-/* Swiper */
-.featured-swiper .swiper-pagination {
-  bottom: 12px;
-}
-
 /* Countdown */
 .featured-countdown {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin: 16px 0;
 }
@@ -182,6 +177,146 @@
   background-color: #e4f1fb;
 }
 
+/* Hidden by default, shown when hovering the whole card */
+.featured-main-card .featured-actions,
+.featured-small-card .featured-actions {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+
+
+
+.featured-main-card:hover .featured-actions,
+.featured-small-card:hover .featured-actions,
+.featured-main-card:focus-within .featured-actions,
+.featured-small-card:focus-within .featured-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Small cards: smaller buttons */
+.featured-small-card .featured-actions {
+  min-height: 40px;
+  gap: 8px;
+}
+
+.featured-small-card .featured-add-button,
+.featured-small-card .featured-preview-button {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.featured-small-card .featured-preview-button {
+  width: 40px;
+}
+
+/* Keep text on one line and icon circular */
+.featured-add-button {
+  white-space: nowrap;
+}
+
+.featured-cart-icon {
+  flex-shrink: 0;
+}
+
+/* Small cards: give more room to the info column */
+.featured-small-card .featured-small-image {
+  width: 35%;
+}
+
+.featured-small-card .featured-actions {
+  flex-wrap: wrap;
+}
+
+.featured-small-card .featured-add-button {
+  padding: 0 10px;
+  gap: 8px;
+  font-size: 13px;
+}
+
+/* Small cards: compact quantity controls */
+.featured-small-card .featured-quantity-controls {
+  min-height: 40px;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.featured-small-card .featured-quantity-controls .btn {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+.featured-small-card .featured-actions {
+  margin-top: 10px;
+}
+
+.featured-small-card h4 {
+  font-size: 1.1rem;
+}
+
+.featured-small-card .featured-quantity-controls,
+.featured-small-card .featured-preview-button {
+  min-height: 44px;
+}
+
+/* Small cards: more room, and the bar never shrinks below its content */
+.featured-small-card {
+  gap: 12px;
+}
+
+.featured-small-card .featured-small-image {
+  width: 30%;
+}
+
+.featured-small-card .featured-quantity-controls {
+  flex-shrink: 0;
+  min-width: auto;
+}
+
+.featured-small-card .featured-quantity-controls span {
+  min-width: 14px;
+}
+
+/* Pin the buttons to the bottom of the card */
+.featured-main-card,
+.featured-small-card {
+  align-items: stretch;
+}
+
+.featured-product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.featured-small-card .featured-actions {
+  margin-top: auto;
+}
+
+/* Keep the images centered vertically */
+.featured-main-image,
+.featured-small-image {
+  align-self: center;
+}
+
+.featured-main-card .featured-quantity-controls {
+  flex-shrink: 0;
+  min-width: auto;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+    .swiper-wrapper{
+margin-bottom: 0px;
+  }
+
+.featured-main-card .featured-quantity-controls .btn {
+  width: 32px;
+  height: 32px;
+}
 /* Responsive */
 @media (max-width: 991px) {
   .featured-small-column {
@@ -206,5 +341,23 @@
   .featured-main-image {
     width: 100%;
     height: 200px;
+  }
+
+    .swiper-wrapper{
+margin-bottom: 40px;
+  }
+
+  .featured-main-card .featured-actions{
+  justify-content: center;
+}
+  
+}
+
+
+@media (hover: none) {
+  .featured-main-card .featured-actions,
+  .featured-small-card .featured-actions {
+    opacity: 1;
+    visibility: visible;
   }
 }

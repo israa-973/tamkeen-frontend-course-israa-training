@@ -1,0 +1,85 @@
+:root {
+  --primary-color: #003f62;
+  --secondary-color: #eda415;
+}
+
+.main-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.thumb-image {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border: 2px solid #dddddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.thumb-image.active {
+  border-color: var(--primary-color);
+}
+
+.detail-color {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #cccccc;
+  border-radius: 50%;
+}
+
+.detail-color.black {
+  background-color: #222222;
+}
+
+.detail-color.blue {
+  background-color: #2878c8;
+}
+
+.detail-color.green {
+  background-color: #39a96b;
+}
+
+.detail-size {
+  min-width: 38px;
+  padding: 6px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: white;
+}
+
+.thumb-image{
+    width: 100px;
+    height: 100px;
+    align-items: center;
+}
+ 
+
+.product-tab {
+  margin: 0;
+  padding-bottom: 12px;
+  color: #777;
+  font-size: 18px;
+}
+
+.product-tab.active {
+  border-bottom: 2px solid var(--primary-color);
+  color: #173b55;
+}
+
+.review-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.btn-buy {
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 6px 16px;
+}
+
+.btn-review{
+    background-color: var(--primary-color);
+}

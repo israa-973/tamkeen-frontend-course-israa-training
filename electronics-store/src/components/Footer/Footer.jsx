@@ -38,7 +38,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer mt-4">
       <Container>
         <div className="footer-newsletter">
           <h2 className="footer-newsletter-title">Subscribe newsletter</h2>

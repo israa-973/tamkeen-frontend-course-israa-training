@@ -1,0 +1,27 @@
+.productCard{
+  background-color: rgb(235, 198, 149);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid #654b27;
+  box-shadow: 0.3px 0px 6px 0.5px #654b27;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+span{
+    font-size: 25px;
+    color: #6361c5;
+    font-weight: bold;
+}
+
+p{
+   font-size: 20px;
+    color: #144e95;
+    font-weight: bold; 
+}
+
+h3{
+    color: #b70000;
+}

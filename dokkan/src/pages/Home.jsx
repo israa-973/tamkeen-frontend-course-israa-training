@@ -1,0 +1,151 @@
+import Hero from "../components/Hero";
+import Features from '../components/Features'
+import Departments from '../components/Departments'
+import Deals from '../components/Deals'
+
+// images
+import sweetsImage from '../assets/sweetsImage.png'
+import Backpack from '../assets/Backpack.png'
+import Cinnamon from '../assets/Cinnamon.png'
+import ClassicCottonShirt from '../assets/ClassicCottonShirt.png'
+import Jeans from '../assets/Jeans.png'
+import LeatherWallet from '../assets/LeatherWallet.png'
+
+import {
+  TagIcon,
+  TruckIcon,
+  ShieldCheckIcon,
+  TicketIcon,
+  PuzzlePieceIcon,
+  ShoppingCartIcon,
+  SparklesIcon,
+} from '@heroicons/react/24/outline'
+
+
+
+const Home = ({ t }) => {
+  return (<>
+    <Hero
+      eyebrow={t.heroEyebrow}
+      title={t.heroTitle}
+      description={t.heroDescription}
+      dealsButton={t.dealsButton}
+      storesButton={t.storesButton}
+      stats={[
+        { value: 5, label: t.statsStores },
+        { value: 45, label: t.statsProducts },
+        { value: 20, label: t.statsDeals },
+      ]}
+    />
+    <Features
+  items={[
+    {
+      title: t.featureCashTitle,
+      description: t.featureCashText,
+      icon: TagIcon,
+    },
+    {
+      title: t.featureDeliveryTitle,
+      description: t.featureDeliveryText,
+      icon: TruckIcon,
+    },
+    {
+      title: t.featureStoresTitle,
+      description: t.featureStoresText,
+      icon: ShieldCheckIcon,
+    },
+    {
+      title: t.featureOffersTitle,
+      description: t.featureOffersText,
+      icon: TicketIcon,
+    },
+  ]}
+/>
+<Departments
+  title={t.departmentsTitle}
+  linkLabel={t.departmentsLink}
+  countLabel={t.storesLabel}
+  items={[
+    { title: t.deptToys, count: 0, icon: PuzzlePieceIcon },
+    { title: t.deptHealth, count: 0, icon: SparklesIcon },
+    { title: t.deptSweets, count: 1, image: sweetsImage },
+    { title: t.deptGrocery, count: 0, icon: ShoppingCartIcon },
+  ]}
+/>
+<Deals
+  title={t.dealsTitle}
+  description={t.dealsDescription}
+  products={[
+    {
+      image: ClassicCottonShirt,
+      store: t.storeAlAwael,
+      name: t.productCottonShirt,
+      price: '120.00',
+      oldPrice: '200.00',
+      rating: 0,
+      reviewCount: 0,
+      badge: t.specialOffer,
+      soldOut: t.soldOut,
+    },
+    {
+      image: LeatherWallet,
+      store: t.storeLama,
+      name: t.productLeatherWallet,
+      price: '49.50',
+      oldPrice: '55.00',
+      rating: 4.5,
+      reviewCount: 2,
+      badge: `10% ${t.off}`,
+      soldOut: false,
+    },
+    {
+      image: Backpack,
+      store: t.storeLama,
+      name: t.productBackpack,
+      price: '89.00',
+      oldPrice: '110.00',
+      rating: 4,
+      reviewCount: 2,
+      badge: t.specialOffer,
+      soldOut: false,
+    },
+    {
+      image: Jeans,
+      store: t.storeLama,
+      name: t.productJeans,
+      price: '80.75',
+      oldPrice: '95.00',
+      rating: 4,
+      reviewCount: 2,
+      badge: `15% ${t.off}`,
+      soldOut: false,
+    },
+    {
+      image: Cinnamon,
+      store: t.storeNoura,
+      name: t.productCinnamon,
+      price: '21.00',
+      oldPrice: '26.00',
+      rating: 4.5,
+      reviewCount: 2,
+      badge: t.specialOffer,
+      soldOut: false,
+    },
+    {
+      image: sweetsImage,
+      store: t.storeNoura,
+      name: t.Sweets,
+      price: '24.00',
+      oldPrice: '28.00',
+      rating: 4.5,
+      reviewCount: 2,
+      badge: t.specialOffer,
+      soldOut: false,
+    },
+  ]}
+/>
+  </>
+  );
+};
+
+export default Home;

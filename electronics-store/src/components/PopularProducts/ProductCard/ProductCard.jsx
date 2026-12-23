@@ -1,15 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Button, Card } from "react-bootstrap";
-import {
-  CartPlus,
-  Dash,
-  Eye,
-  Heart,
-  HeartFill,
-  Plus,
-  StarFill,
-  Trash,
-} from "react-bootstrap-icons";
+import { CartPlus, Dash, Eye, Heart, HeartFill, Plus, StarFill, Trash} from "react-bootstrap-icons";
+
 
 const ProductCard = ({
   product,
@@ -101,17 +94,18 @@ const ProductCard = ({
               className="add-cart-button"
               onClick={() => onAddToCart(product)}
             >
-              Add to cart <CartPlus aria-hidden="true" />
+              Add to cart <span className="cart-icon"><CartPlus aria-hidden="true" /></span>
             </Button>
           )}
 
           <Button
-            type="button"
-            className="preview-button"
-            aria-label="Preview product"
-          >
-            <Eye />
-          </Button>
+  as={Link}
+  to={`/products/${product.id}`}
+  className="preview-button"
+  aria-label="Preview product"
+>
+  <Eye />
+</Button>
         </div>
       </Card.Body>
     </Card>

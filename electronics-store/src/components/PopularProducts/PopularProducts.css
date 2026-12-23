@@ -149,6 +149,18 @@
   transition: opacity 0.2s ease;
 }
 
+.product-card .product-actions .cart-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: #fff;
+  background-color: var(--secondary-color);
+  border-radius: 50%;
+  font-size: 14px;
+}
+
 .product-card .add-cart-button,
 .product-card .preview-button {
   min-height: 54px;
@@ -165,17 +177,20 @@
   justify-content: center;
   gap: 8px;
   font-weight: 600;
+  
 }
 
 .product-card .preview-button {
   width: 58px;
   font-size: 24px;
+  
 }
 
 .product-card .add-cart-button:hover,
 .product-card .preview-button:hover {
   color: #173b55;
   background-color: #7caecb;
+  
 }
 
 /* Quantity controls shown in place of "Add to cart" */

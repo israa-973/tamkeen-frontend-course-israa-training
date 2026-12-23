@@ -24,6 +24,7 @@ const categories = [
   { name: "Laptops", value: "laptops" },
   { name: "Smartphones", value: "smartphones" },
   { name: "Tablets", value: "tablets" },
+  { name: "Mobile-Accessories", value: "mobile-accessories" },
 ];
 
 const PopularProducts = ({
@@ -38,78 +39,27 @@ const PopularProducts = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    let ignore = false;
+useEffect(() => {
+  setLoading(true);
+  setError(null);
 
-    setLoading(true);
-    setError(null);
-
-    fetch(`https://dummyjson.com/products/category/${category}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to load products");
-        }
-
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data.products)) {
-          throw new Error("Products data is not an array");
-        }
-
-        if (!ignore) {
-          setProducts(data.products);
-        }
-      })
-      .catch((err) => {
-        if (!ignore) {
-          setError(err.message);
-        }
-      })
-      .finally(() => {
-        if (!ignore) {
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [category]);
-
-  const handleAddToCart = (product) => {
-    setCart((currentCart) => {
-      const productExists = currentCart.some((item) => item.id === product.id);
-
-      if (productExists) {
-        return currentCart.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
+  fetch(`https://dummyjson.com/products/category/${category}`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to load products");
       }
-
-      return [...currentCart, { ...product, quantity: 1 }];
+      return response.json();
+    })
+    .then((data) => {
+      setProducts(data.products);
+    })
+    .catch((err) => {
+      setError(err.message);
+    })
+    .finally(() => {
+      setLoading(false);
     });
-  };
-
-  const handleRemoveFromCart = (productId) => {
-    setCart((currentCart) =>
-      currentCart.filter((item) => item.id !== productId)
-    );
-  };
-
-  const handleChangeQuantity = (productId, change) => {
-    setCart((currentCart) =>
-      currentCart
-        .map((item) =>
-          item.id === productId
-            ? { ...item, quantity: item.quantity + change }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
+}, [category]);
 
   const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -125,44 +75,44 @@ const PopularProducts = ({
 
   return (
     <Container className="py-4">
-     <Row className="align-items-center g-3 mb-4">
-  <Col xs={12} lg={4}>
-    <h2 className="section-title mb-0">Popular products</h2>
-  </Col>
+      <Row className="align-items-center g-3 mb-4">
+        <Col xs={12} lg={4}>
+          <h2 className="section-title mb-0">Popular products</h2>
+        </Col>
 
-  <Col xs={12} lg={8}>
-    <div className="categories-bar">
-      <div className="categories-list">
-        {categories.map((item) => (
-          <Button
-            key={item.value}
-            type="button"
-            className={`btns-categories ${
-              category === item.value ? "active" : ""
-            }`}
-            onClick={() => setCategory(item.value)}
-          >
-            {item.name}
-          </Button>
-        ))}
-      </div>
+        <Col xs={12} lg={8}>
+          <div className="categories-bar">
+            <div className="categories-list">
+              {categories.map((item) => (
+                <Button
+                  key={item.value}
+                  type="button"
+                  className={`btns-categories ${
+                    category === item.value ? "active" : ""
+                  }`}
+                  onClick={() => setCategory(item.value)}
+                >
+                  {item.name}
+                </Button>
+              ))}
+            </div>
 
-      <Dropdown autoClose="outside" align="end">
-        <Dropdown.Toggle className="cart-toggle" id="cart-dropdown">
-          Cart ({totalQuantity})
-        </Dropdown.Toggle>
+            <Dropdown autoClose="outside" align="end">
+              <Dropdown.Toggle className="cart-toggle" id="cart-dropdown">
+                Cart ({totalQuantity})
+              </Dropdown.Toggle>
 
-        <Dropdown.Menu className="cart-dropdown-menu p-3">
-          <Cart
-  cart={cart}
-  onRemoveFromCart={onRemoveFromCart}
-  onChangeQuantity={onChangeQuantity}
-/>
-        </Dropdown.Menu>
-      </Dropdown>
-    </div>
-  </Col>
-</Row>
+              <Dropdown.Menu className="cart-dropdown-menu p-3">
+                <Cart
+                  cart={cart}
+                  onRemoveFromCart={onRemoveFromCart}
+                  onChangeQuantity={onChangeQuantity}
+                />
+              </Dropdown.Menu>
+            </Dropdown>
+          </div>
+        </Col>
+      </Row>
 
       <input
         type="text"
@@ -200,12 +150,12 @@ const PopularProducts = ({
                 {page.map((product) => (
                   <Col key={product.id}>
                     <ProductCard
-  product={product}
-  onAddToCart={onAddToCart}
-  cartItem={cart.find((item) => item.id === product.id)}
-  onChangeQuantity={onChangeQuantity}
-  onRemoveFromCart={onRemoveFromCart}
-/>
+                      product={product}
+                      onAddToCart={onAddToCart}
+                      cartItem={cart.find((item) => item.id === product.id)}
+                      onChangeQuantity={onChangeQuantity}
+                      onRemoveFromCart={onRemoveFromCart}
+                    />
                   </Col>
                 ))}
               </Row>

@@ -1,0 +1,96 @@
+:root {
+  --primary-color: #003f62;
+  --secondary-color: #eda415;
+}
+
+.filter-title {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-check {
+  margin-bottom: 6px;
+  align-items: center;
+  display: flex;
+}
+
+.color-container{
+  justify-content: space-between;
+}
+
+.color-dot {
+    width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.color-swatch.active {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px #fff inset;
+}
+
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.filter-reset {
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 14px;
+}
+
+.filter-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  color: #333;
+  font-size: 14px;
+}
+
+.filter-heading {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #eeeeee;
+}
+
+.filter-heading:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.form-check-input {
+  background-color: #cfe3ee;
+  border-color: #cfe3ee;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.form-check-input:checked {
+  background-color: #3F3F3F;
+  border-color: #A5A5A5;
+}

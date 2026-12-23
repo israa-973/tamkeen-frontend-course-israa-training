@@ -1,4 +1,4 @@
-import { Container, Navbar, Nav, NavDropdown, Button } from "react-bootstrap"; 
+import { Container, Navbar, Nav, NavDropdown, Button } from "react-bootstrap";
 
 const CategoriesNav = () => {
   return (
@@ -17,9 +17,9 @@ const CategoriesNav = () => {
             </NavDropdown>
             <Nav.Link href="#">Blog</Nav.Link>
             <NavDropdown title="Pages" id="pages-dropdown">
-              <NavDropdown.Item href="./pages/ProductsPage">Products</NavDropdown.Item>
-              <NavDropdown.Item href="./pages/ProductDetailsPage">ProductDetails</NavDropdown.Item>
-              <NavDropdown.Item href="./pages/CartPage">Cart</NavDropdown.Item>
+              <NavDropdown.Item href="/products">Products</NavDropdown.Item>
+              <NavDropdown.Item href="/products/:id">ProductDetails</NavDropdown.Item>
+              <NavDropdown.Item href="/cartPage">Cart</NavDropdown.Item>
             </NavDropdown>
             <Nav.Link href="#">About us</Nav.Link>
           </Nav>
@@ -28,6 +28,6 @@ const CategoriesNav = () => {
       </Container>
     </Navbar>
   );
-};  
+};
 
 export default CategoriesNav;

@@ -15,15 +15,18 @@ import ProductsPage from "./pages/ProductsPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import CartPage from "./pages/CartPage";
 
+
 function App() {
   const [cart, setCart] = useState(() => {
-  const savedCart = localStorage.getItem("cart");
-  return savedCart ? JSON.parse(savedCart) : [];
-});
+    const savedCart = localStorage.getItem("cart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
 
-useEffect(() => {
-  localStorage.setItem("cart", JSON.stringify(cart));
-}, [cart]);
+
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const handleAddToCart = (product) => {
     setCart((currentCart) => {
@@ -101,9 +104,22 @@ useEffect(() => {
           }
         />
 
-        <Route path="/products" element={<ProductsPage />} />
+        <Route
+          path="/products"
+          element={
+            <ProductsPage
+              cart={cart}
+              onAddToCart={handleAddToCart}
+              onChangeQuantity={handleChangeQuantity}
+              onRemoveFromCart={handleRemoveFromCart}
+            />
+          }
+        />
 
-        <Route path="/products/:id" element={<ProductDetailsPage />} />
+        <Route
+          path="/products/:id"
+          element={<ProductDetailsPage onAddToCart={handleAddToCart} />}
+        />
 
         <Route
           path="/cart" element={<CartPage
