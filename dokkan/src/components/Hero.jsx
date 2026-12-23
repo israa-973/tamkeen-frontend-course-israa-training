@@ -1,5 +1,5 @@
 import Button from './Button'
-import heroIllustration from '../assets/heroIllustration.svg'
+import heroIllustration from '../assets/images/heroIllustration.svg'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 
 const Hero = ({ eyebrow, title, description, dealsButton, storesButton, stats, searchPlaceholder }) => {

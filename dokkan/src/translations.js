@@ -1,7 +1,7 @@
-import logoLightEn from "./assets/logoLightEn.svg";
-import logoDarkEn from "./assets/logoDarkEn.svg";
-import logoLightAr from "./assets/logoLightAr.svg";
-import logoDarkAr from "./assets/logoDarkAr.svg";
+import logoLightEn from "./assets/images/logoLightEn.svg";
+import logoDarkEn from "./assets/images/logoDarkEn.svg";
+import logoLightAr from "./assets/images/logoLightAr.svg";
+import logoDarkAr from "./assets/images/logoDarkAr.svg";
 
 const translations = {
   ar: {

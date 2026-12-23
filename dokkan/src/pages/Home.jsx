@@ -4,12 +4,12 @@ import Departments from '../components/Departments'
 import Deals from '../components/Deals'
 
 // images
-import sweetsImage from '../assets/sweetsImage.png'
-import Backpack from '../assets/Backpack.png'
-import Cinnamon from '../assets/Cinnamon.png'
-import ClassicCottonShirt from '../assets/ClassicCottonShirt.png'
-import Jeans from '../assets/Jeans.png'
-import LeatherWallet from '../assets/LeatherWallet.png'
+import sweetsImage from '../assets/images/sweetsImage.png'
+import Backpack from '../assets/images/Backpack.png'
+import Cinnamon from '../assets/images/Cinnamon.png'
+import ClassicCottonShirt from '../assets/images/ClassicCottonShirt.png'
+import Jeans from '../assets/images/Jeans.png'
+import LeatherWallet from '../assets/images/LeatherWallet.png'
 
 import {
   TagIcon,
