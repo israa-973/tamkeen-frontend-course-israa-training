@@ -1,7 +1,10 @@
+import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Features from '../components/Features'
 import Departments from '../components/Departments'
 import Deals from '../components/Deals'
+import PromoBanners from '../components/PromoBanners'
+import HowItWorks from "../components/HowItWorks";
 
 // images
 import sweetsImage from '../assets/images/sweetsImage.png'
@@ -10,6 +13,8 @@ import Cinnamon from '../assets/images/Cinnamon.png'
 import ClassicCottonShirt from '../assets/images/ClassicCottonShirt.png'
 import Jeans from '../assets/images/Jeans.png'
 import LeatherWallet from '../assets/images/LeatherWallet.png'
+import familyBannerImage from '../assets/images/familyBannerImage.png'
+import sellerBannerImage from '../assets/images/sellerBannerImage.png'
 
 import {
   TagIcon,
@@ -23,7 +28,7 @@ import {
 
 
 
-const Home = ({ t }) => {
+const Home = ({ t,}) => {
   return (<>
     <Hero
       eyebrow={t.heroEyebrow}
@@ -141,6 +146,37 @@ const Home = ({ t }) => {
       reviewCount: 2,
       badge: t.specialOffer,
       soldOut: false,
+    },
+  ]}
+/>
+
+<PromoBanners
+  familyDesc={t.familyBannerDesc}
+  familyTitle={t.familyBannerTitle}
+  familyText={t.familyBannerText}
+  familyButton={t.familyBannerButton}
+  familyImage={familyBannerImage}
+  sellerDesc={t.sellerBannerDesc}
+  sellerTitle={t.sellerBannerTitle}
+  sellerText={t.sellerBannerText}
+  sellerButton={t.sellerBannerButton}
+  sellerImage={sellerBannerImage}
+/>
+<HowItWorks
+  eyebrow={t.howItWorksEyebrow}
+  title={t.howItWorksTitle}
+  steps={[
+    {
+      title: t.stepOneTitle,
+      description: t.stepOneText,
+    },
+    {
+      title: t.stepTwoTitle,
+      description: t.stepTwoText,
+    },
+    {
+      title: t.stepThreeTitle,
+      description: t.stepThreeText,
     },
   ]}
 />

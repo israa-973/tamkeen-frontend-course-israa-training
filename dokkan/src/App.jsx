@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import translations from "./translations";
 import useLanguages from "./hooks/useLanguages";
@@ -33,6 +34,10 @@ function App() {
           <Route path="/" element={<Home t={t} />} />
         </Routes>
       </main>
+      <Footer
+  t={t}
+  onLanguageChange={toggleLanguage}
+/>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import "swiper/css/navigation";
 
 const Deals = ({ title, description, products, isArabic, language }) => {
   return (
-    <section className="mx-auto mt-12 max-w-7xl w-full bg-cream dark:bg-gray-900 py-8 px-4 rounded-2xl">
+    <section id="deals" className="mx-auto mt-12 max-w-7xl w-full bg-cream dark:bg-gray-900 py-8 px-4 rounded-2xl">
       <h2 className="text-brand dark:text-primary">{title}</h2>
       <p className="text-2xl font-bold my-5 text-gray-900 dark:text-white">
         {description}
@@ -108,7 +108,7 @@ const Deals = ({ title, description, products, isArabic, language }) => {
             className="deals-prev flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-gray-800 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
             aria-label="Previous products"
           >
-            <ArrowLeftIcon className="h-5 w-5" />
+            <ArrowLeftIcon className="h-5 w-5 rtl:rotate-180" />
           </button>
 
           <button
@@ -116,7 +116,7 @@ const Deals = ({ title, description, products, isArabic, language }) => {
             className="deals-next flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-gray-800 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
             aria-label="Next products"
           >
-            <ArrowRightIcon className="h-5 w-5" />
+            <ArrowRightIcon className="h-5 w-5 rtl:rotate-180" />
           </button>
         </div>
       </div>
