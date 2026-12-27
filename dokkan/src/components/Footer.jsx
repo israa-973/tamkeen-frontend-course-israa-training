@@ -1,4 +1,5 @@
 import ButtonLink from "../components/ButtonLink"
+import { useLanguage } from "../context/LanguageContext";
 import {
   ArrowRightIcon,
   HandRaisedIcon,
@@ -6,7 +7,8 @@ import {
   MapPinIcon,
 } from "@heroicons/react/24/outline";
 
-const Footer = ({ t, onLanguageChange, }) => {
+const Footer = ({ t }) => {
+  const {toggleLanguage} = useLanguage()
   const shopLinks = [
     { label: t.footerDepartments, href: "#departments" },
     { label: t.footerDeals, href: "#deals" },
@@ -120,7 +122,7 @@ const Footer = ({ t, onLanguageChange, }) => {
             <span>{t.footerMadeIn}</span>
             <button
               type="button"
-              onClick={onLanguageChange}
+              onClick={toggleLanguage}
               className="rounded border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-gray-700 dark:text-gray-200"
             >
               {t.lang}

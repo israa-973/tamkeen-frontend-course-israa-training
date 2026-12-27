@@ -6,6 +6,7 @@ import {
   ShoppingCartIcon,
   SunIcon,
 } from "@heroicons/react/24/outline";
+import { useLanguage } from "../context/LanguageContext";
 
 const Header = ({
   brand,
@@ -19,9 +20,11 @@ const Header = ({
   loginButton,
   signupButton,
   onThemeChange,
-  onLanguageChange,
   isDark,
 }) => {
+  const { toggleLanguage } = useLanguage();
+
+
   return (
     <header className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 dark:text-white">
       <div className="flex flex-wrap items-center gap-3 mx-auto max-w-7xl  bg-white px-4 py-3 dark:bg-gray-900 dark:text-white">
@@ -68,7 +71,7 @@ const Header = ({
 
         <button
           type="button"
-          onClick={onLanguageChange}
+          onClick={toggleLanguage}
           className="flex items-center gap-1 rounded-lg p-2 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800"
         >
           <GlobeAltIcon className="h-5 w-5 hidden md:flex" />

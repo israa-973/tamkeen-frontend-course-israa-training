@@ -1,16 +1,13 @@
 import { Outlet } from "react-router";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useLanguage } from "../context/LanguageContext";
 
-const MainLayout = ({
-  t,
-  isArabic,
-  isDark,
-  toggleLanguage,
-  toggleTheme,
-}) => {
+const MainLayout = ({ t, isDark, toggleTheme }) => {
+  const { language, dir } = useLanguage();
+
   return (
-    <div dir={isArabic ? "rtl" : "ltr"} lang={isArabic ? "ar" : "en"}>
+    <div dir={dir} lang={language}>
       <Header
         brand={t.brand}
         logoLight={t.logoLight}
@@ -23,7 +20,6 @@ const MainLayout = ({
         loginButton={t.loginButton}
         signupButton={t.signupButton}
         onThemeChange={toggleTheme}
-        onLanguageChange={toggleLanguage}
         isDark={isDark}
       />
 
@@ -31,7 +27,7 @@ const MainLayout = ({
         <Outlet />
       </main>
 
-      <Footer t={t} onLanguageChange={toggleLanguage} />
+      <Footer t={t} />
     </div>
   );
 };
