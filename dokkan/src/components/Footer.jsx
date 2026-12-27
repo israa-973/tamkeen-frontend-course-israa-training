@@ -1,3 +1,4 @@
+import ButtonLink from "../components/ButtonLink"
 import {
   ArrowRightIcon,
   HandRaisedIcon,
@@ -5,8 +6,7 @@ import {
   MapPinIcon,
 } from "@heroicons/react/24/outline";
 
-const Footer = ({ t, onLanguageChange, logoLight,
-  logoDark,brand }) => {
+const Footer = ({ t, onLanguageChange, }) => {
   const shopLinks = [
     { label: t.footerDepartments, href: "#departments" },
     { label: t.footerDeals, href: "#deals" },
@@ -55,13 +55,11 @@ const Footer = ({ t, onLanguageChange, logoLight,
             {t.footerSellerMessage}
           </p>
 
-          <a
-            href="#open-store"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
-          >
-            {t.footerOpenStore}
-            <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
-          </a>
+<ButtonLink to="/open-store" variant="primary">
+  {t.footerOpenStore}
+  <ArrowRightIcon className="h-4 w-4 rtl:rotate-180 ms-2" />
+</ButtonLink>
+            
         </div>
         <div className="grid lg:grid-cols-3">
          <div className="mb-8 lg:col-span-1 md:col-span-3">

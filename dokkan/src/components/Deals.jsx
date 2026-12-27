@@ -2,13 +2,29 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 
+
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import AddToCartButton from "./AddToCartButton";
 
-const Deals = ({ title, description, products, isArabic, language }) => {
+
+const Deals = ({
+  title,
+  description,
+  products = [],
+  dir = "ltr",
+  t,
+  addToCart,
+  removeFromCart,
+  getCartQuantity,
+}) => {
+
   return (
-    <section id="deals" className="mx-auto mt-12 max-w-7xl w-full bg-cream dark:bg-gray-900 py-8 px-4 rounded-2xl">
+    <section
+      id="deals"
+      className="mx-auto mt-12 max-w-7xl w-full bg-cream dark:bg-gray-900 py-8 px-4 rounded-2xl"
+    >
       <h2 className="text-brand dark:text-primary">{title}</h2>
       <p className="text-2xl font-bold my-5 text-gray-900 dark:text-white">
         {description}
@@ -16,8 +32,8 @@ const Deals = ({ title, description, products, isArabic, language }) => {
 
       <Swiper
         className="deals-swiper mb-8"
-        dir={isArabic ? "rtl" : "ltr"}
-        lang={language}
+        key={dir}
+        dir={dir}
         modules={[Navigation, Pagination]}
         navigation={{
           prevEl: ".deals-prev",
@@ -40,8 +56,13 @@ const Deals = ({ title, description, products, isArabic, language }) => {
           1280: { slidesPerView: 5 },
         }}
       >
-        {products.map((product) => (
-          <SwiperSlide key={product.name} className="h-auto">
+
+
+
+
+        {products.length > 0 ? (
+  products.map((product) => (
+          <SwiperSlide  key={product.id ?? product.name} className="h-auto">
             <div className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
               <div className="relative">
                 <img
@@ -49,6 +70,16 @@ const Deals = ({ title, description, products, isArabic, language }) => {
                   alt={product.name}
                   className="h-48 w-full object-cover"
                 />
+                <div className="absolute bottom-3 end-3">
+<AddToCartButton
+  quantity={getCartQuantity(product.id)}
+  addLabel={t.addToCart}
+  removeLabel={t.removeFromCart}
+  onAdd={() => addToCart(product)}
+  onRemove={() => removeFromCart(product.id)}
+/>
+
+  </div>
 
                 {product.badge ? (
                   <span className="absolute start-3 top-3 rounded bg-red-500 px-2 py-1 text-xs font-semibold text-white">
@@ -97,7 +128,12 @@ const Deals = ({ title, description, products, isArabic, language }) => {
               </div>
             </div>
           </SwiperSlide>
-        ))}
+          ))
+) : (
+  <p className="py-6 text-sm text-stone-600 dark:text-gray-300">
+    {t.noProducts}
+  </p>
+)}
       </Swiper>
       <div className="mt-4 flex items-center justify-between">
         <div className="deals-pagination swiper-pagination !static !w-auto" />

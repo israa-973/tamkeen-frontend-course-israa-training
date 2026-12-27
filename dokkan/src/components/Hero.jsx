@@ -1,4 +1,5 @@
 import Button from './Button'
+import ButtonLink from './ButtonLink'
 import heroIllustration from '../assets/images/heroIllustration.svg'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 
@@ -34,10 +35,20 @@ const Hero = ({ eyebrow, title, description, dealsButton, storesButton, stats, s
       </div>
       
         <div className="mt-8 flex text-center flex-wrap gap-3">
-          <Button href="#">{dealsButton}</Button>
-          <Button href="#" variant="secondary">
-            {storesButton}
-          </Button>
+          <Button
+  type="button"
+  onClick={() =>
+    document.getElementById("deals")?.scrollIntoView({
+      behavior: "smooth",
+    })
+  }
+>
+  {dealsButton}
+</Button>
+          
+          <ButtonLink to="/stores" variant="secondary">
+   {storesButton}
+</ButtonLink>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-10 md:justify-start">

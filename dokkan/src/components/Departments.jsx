@@ -17,12 +17,12 @@ const Departments = ({ title, linkLabel, countLabel, items }) => {
         </a>
       </div>
 
-      <div className="mt-4 grid gap-4 grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid gap-4 grid-cols-2 lg:grid-cols-4 ">
         {items.map(({ title, count, icon: Icon, image }) => (
           <a
             key={title}
             href="#"
-            className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900"
+            className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 hover:border-gray-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
           >
             {image ? (
               <img src={image} alt="" className="h-40 w-full object-cover" />
