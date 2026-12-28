@@ -1,25 +1,46 @@
-const STORES_API_URL = "/api/v1/vendors";
+const API_BASE_URL = "https://dokkan-back.tamkeen-dev.com";
 
+// Categories
+export function getCategories(language = "ar") {
+  return fetch(`${API_BASE_URL}/api/categories`, {
+    headers: {
+      "Accept-Language": language,
+    },
+  }).then((res) => {
+    if (!res.ok) {
+      throw new Error(`Failed to load categories: ${res.status}`);
+    }
 
-export function getStores() {
-  return fetch(STORES_API_URL)
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error(`Failed to load stores: ${res.status}`);
-      }
-
-      return res.json();
-    });
+    return res.json();
+  });
 }
 
-export function getStoreDetails(slug) {
-  return fetch(`/api/v1/vendors/${slug}`)
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error(`Failed to load store details: ${res.status}`);
-      }
+// Stores list
+export function getStores(language = "ar") {
+  return fetch(`${API_BASE_URL}/api/stores`, {
+    headers: {
+      "Accept-Language": language,
+    },
+  }).then((res) => {
+    if (!res.ok) {
+      throw new Error(`Failed to load stores: ${res.status}`);
+    }
 
-      return res.json();
-    });
+    return res.json();
+  });
 }
 
+// One store's details
+export function getStoreDetails(slugOrId, language = "ar") {
+  return fetch(`${API_BASE_URL}/api/stores/${slugOrId}`, {
+    headers: {
+      "Accept-Language": language,
+    },
+  }).then((res) => {
+    if (!res.ok) {
+      throw new Error(`Failed to load store details: ${res.status}`);
+    }
+
+    return res.json();
+  });
+}

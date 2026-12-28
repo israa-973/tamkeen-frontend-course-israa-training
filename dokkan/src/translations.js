@@ -76,6 +76,7 @@ const translations = {
     storeProductsCount: "{count} منتج",
     visitStore: "زيارة المتجر",
     browseAllStores:"تصفّح كل المتاجر",
+    activeDeals: "عروض",
     // promo banners
     familyBannerDesc: "لكل العائلة",
     familyBannerTitle: "كل ما يحتاجه بيتك، من متاجر تعرفها",
@@ -194,6 +195,7 @@ openingHours: "ساعات العمل",
 // addToCart
 addToCart: "أضف إلى السلة",
 removeFromCart: "أنقص قطعة من السلة",
+
   },
 
 
@@ -267,6 +269,7 @@ removeFromCart: "أنقص قطعة من السلة",
     storeProductsCount: "{count} products",
     visitStore: "Visit store",
     browseAllStores:"Browse all stores",
+    activeDeals: "deals",
     // promo banners
     familyBannerDesc: "For the whole family",
     familyBannerTitle: "Everything your home needs, from stores you know",

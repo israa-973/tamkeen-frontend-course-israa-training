@@ -3,12 +3,13 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useLanguage } from "../context/LanguageContext";
 
-const MainLayout = ({ t, isDark, toggleTheme }) => {
+const MainLayout = ({ t, isDark, toggleTheme, children }) => {
   const { language, dir } = useLanguage();
 
   return (
     <div dir={dir} lang={language}>
-      <Header
+      <header>
+<Header
         brand={t.brand}
         logoLight={t.logoLight}
         logoDark={t.logoDark}
@@ -22,12 +23,17 @@ const MainLayout = ({ t, isDark, toggleTheme }) => {
         onThemeChange={toggleTheme}
         isDark={isDark}
       />
+      </header>
 
       <main className="min-h-screen bg-white px-4 py-6 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+        {children}
         <Outlet />
       </main>
-
-      <Footer t={t} />
+      
+<footer>
+  <Footer t={t} />
+</footer>
+      
     </div>
   );
 };

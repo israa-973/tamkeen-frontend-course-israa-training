@@ -7,6 +7,7 @@ import {
   SunIcon,
 } from "@heroicons/react/24/outline";
 import { useLanguage } from "../context/LanguageContext";
+import { useThemeContext } from "../context/ThemeContext";
 
 const Header = ({
   brand,
@@ -19,10 +20,9 @@ const Header = ({
   cartLabel,
   loginButton,
   signupButton,
-  onThemeChange,
-  isDark,
 }) => {
   const { toggleLanguage } = useLanguage();
+  const { toggleTheme, isDark } = useThemeContext();
 
 
   return (
@@ -58,7 +58,7 @@ const Header = ({
 
         <button
           type="button"
-          onClick={onThemeChange}
+          onClick={toggleTheme}
           aria-label={themeButton}
           className="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800"
         >

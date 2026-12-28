@@ -8,19 +8,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss()], 
 
 
-
-
-  // إعداداتك الحالية
-
-  server: {
-    proxy: {
-      "/api": {
-        target: "https://nofert.net",
-        changeOrigin: true,
-        secure: true,
-      },
-    },
-  },
 });
 
 

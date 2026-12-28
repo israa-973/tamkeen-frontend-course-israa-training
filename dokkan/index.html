@@ -16,6 +16,18 @@
 <body>
   <div id="root" class="bg-white dark:bg-gray-950"></div>
   <script type="module" src="/src/main.jsx"></script>
+  <script>
+  const savedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches;
+
+  const isDark =
+    savedTheme === "dark" ||
+    (savedTheme !== "light" && prefersDark);
+
+  document.documentElement.classList.toggle("dark", isDark);
+</script>
 </body>
 
 </html>

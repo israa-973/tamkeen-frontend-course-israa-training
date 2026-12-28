@@ -23,68 +23,85 @@ import {
   TruckIcon,
   ShieldCheckIcon,
   TicketIcon,
-  PuzzlePieceIcon,
   ShoppingCartIcon,
-  SparklesIcon,
 } from '@heroicons/react/24/outline'
 
 import { useEffect, useState } from "react";
-import { getStores, getStoreDetails } from "../services/storesApi";
 
-const Home = ({ t, dir }) => {
+import {
+  getStores,
+  getCategories,
+} from "../services/storesApi";
+
+
+const Home = ({ t, language, dir }) => {
   const { addToCart, removeFromCart, getCartQuantity } = useCart();
 
+  const [categories, setCategories] = useState([]);
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
- useEffect(() => {
-  console.log("useEffect started");
+useEffect(() => {
 
-  getStores()
-  .then((data) => {
-  const storesForFilters = data.data.map((vendor) => ({
-  id: vendor.id,
-  name: vendor.shop_name,
-  description: vendor.description,
-  logo: vendor.logo,
-  productCount: vendor.product_count,
-  url: vendor.url,
+  setLoading(true);
+  setError(null);
+
+  getStores(language)
+    .then((data) => {
+
+const storesForFilters = data.map((store) => ({
+  id: store.id,
+  name: store.name,
+  description: store.description,
+  logo: store.logo
+    ? `https://dokkan-back.tamkeen-dev.com${store.logo}`
+    : null,
+  cover: store.cover
+    ? `https://dokkan-back.tamkeen-dev.com${store.cover}`
+    : null,
+  productCount: store.productsCount,
+  offersCount: store.offersCount,
+  slug: store.slug,
+  categoryId: store.categoryId,
+  categoryName: store.category?.name,
+  primaryColor: store.primaryColor,
+  city: store.city,
 }));
 
-  getStoreDetails("app-review-test-shop")
-  .then((data) => {
-    console.log("Vendor details:", data);
-  })
-  .catch((error) => {
-    console.error("Vendor details request failed:", error);
-  });
+setStores(storesForFilters);
 
-  console.log("First vendor:", data.data[0]);
 
-  setStores(storesForFilters);
-})
- 
+    })
     .catch((err) => {
       console.error("Stores request failed:", err);
       setError(err.message);
     })
     .finally(() => {
-      console.log("Request finished");
       setLoading(false);
     });
-}, []);
+}, [language]);
+
+useEffect(() => {
+  getCategories(language)
+    .then((data) => {
+      setCategories(data);
+    })
+    .catch((err) => {
+      console.error("Categories request failed:", err);
+    });
+}, [language]);
 
 
-    const categories = [
-  { id: "sweets", label: t.deptSweets },
-  { id: "toys", label: t.deptToys },
-  { id: "electronics", label: t.deptElec },
-  { id: "grocery", label: t.deptGrocery },
-  { id: "health", label: t.deptHealth },
-  { id: "food", label: t.deptFood },
-  { id: "clothes", label: t.deptClothes },
-];
+const departmentItems = categories.slice(0, 4).map((category) => ({
+  title: category.name,
+  count: category.storesCount,
+  image: category.cover
+    ? `https://dokkan-back.tamkeen-dev.com${category.cover}`
+    : null,
+  icon: ShoppingCartIcon,
+}));
+
 
   return (<>
     <Hero
@@ -128,12 +145,7 @@ const Home = ({ t, dir }) => {
   title={t.departmentsTitle}
   linkLabel={t.departmentsLink}
   countLabel={t.storesLabel}
-  items={[
-    { title: t.deptToys, count: 0, icon: PuzzlePieceIcon },
-    { title: t.deptHealth, count: 0, icon: SparklesIcon },
-    { title: t.deptSweets, count: 1, image: sweetsImage },
-    { title: t.deptGrocery, count: 0, icon: ShoppingCartIcon },
-  ]}
+  items={departmentItems}
 />
 
 <Deals
