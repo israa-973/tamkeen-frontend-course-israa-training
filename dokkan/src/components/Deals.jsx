@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
-import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
-
+import { ArrowLeftIcon, ArrowRightIcon, HeartIcon } from "@heroicons/react/24/outline";
+import { HeartIcon as HeartSolidIcon } from "@heroicons/react/24/solid";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -17,6 +18,16 @@ const Deals = ({
   removeFromCart,
   getCartQuantity,
 }) => {
+
+  const [favoriteIds, setFavoriteIds] = useState([]);
+
+const toggleFavorite = (productId) => {
+  setFavoriteIds((currentIds) =>
+    currentIds.includes(productId)
+      ? currentIds.filter((id) => id !== productId)
+      : [...currentIds, productId]
+  );
+};
   return (
     <section
       id="deals"
@@ -59,10 +70,14 @@ const Deals = ({
               <div className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
                 <div className="relative">
                   <img
-                    src={product.image}
-                    alt={product.name}
-                    className="h-48 w-full object-cover"
-                  />
+  src={
+    product.image?.startsWith("http")
+      ? product.image
+      : `https://dokkan-back.tamkeen-dev.com${product.image}`
+  }
+  alt={product.name}
+  className="h-48 w-full object-cover"
+/>
                   <div className="absolute bottom-3 inset-e-3">
                     <AddToCartButton
                       quantity={getCartQuantity(product.id)}
@@ -73,50 +88,107 @@ const Deals = ({
                     />
                   </div>
 
-                  {product.badge ? (
-                    <span className="absolute inset-s-3 top-3 rounded bg-red-500 px-2 py-1 text-xs font-semibold text-white">
-                      {product.badge}
-                    </span>
-                  ) : (
-                    <></>
-                  )}
+                  {product.hasOffer && (
+  <span className="absolute inset-s-3 top-3 rounded-lg bg-red-500 px-3 py-1 text-xs font-bold text-white">
+    {product.discountPercent
+      ? `${t.discount} ${product.discountPercent}%`
+      : t.specialOffer}
+  </span>
+)}
 
-                  {product.soldOut ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-white/50 dark:bg-black/50 text-sm font-bold">
-                      <span className="bg-black dark:bg-white/80 dark:text-black font-bold rounded-lg p-2 text-white">
-                        {product.soldOut}
-                      </span>
-                    </span>
-                  ) : (
-                    <></>
-                  )}
+                  {product.stock === 0 && (
+  <span className="absolute inset-0 flex items-center justify-center bg-white/50 text-sm font-bold dark:bg-black/50">
+    <span className="rounded-lg bg-black p-2 text-white dark:bg-white/80 dark:text-black">
+      {t.soldOut}
+    </span>
+  </span>
+)}
 
-                  <button
-                    type="button"
-                    aria-label="Add to favorites"
-                    className="absolute inset-e-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700"
-                  >
-                    ♡
-                  </button>
+<button
+  type="button"
+  onClick={() => toggleFavorite(product.id)}
+  aria-label={
+    favoriteIds.includes(product.id)
+      ? "Remove from favorites"
+      : "Add to favorites"
+  }
+  aria-pressed={favoriteIds.includes(product.id)}
+  className="absolute inset-e-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-gray-700 shadow-sm transition hover:scale-105 hover:text-red-500"
+>
+  {favoriteIds.includes(product.id) ? (
+    <HeartSolidIcon className="h-5 w-5 text-red-500" />
+  ) : (
+    <HeartIcon className="h-5 w-5" />
+  )}
+</button>
                 </div>
 
                 <div className="flex flex-1 flex-col p-4">
                   <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                      {product.store}
-                    </p>
+                    <div className="mb-2 flex items-center gap-2">
+  {product.store?.logo ? (
+    <img
+      src={
+        product.store.logo.startsWith("http")
+          ? product.store.logo
+          : `https://dokkan-back.tamkeen-dev.com${product.store.logo}`
+      }
+      alt=""
+      className="h-7 w-7 rounded-full border border-gray-200 object-cover dark:border-gray-700"
+    />
+  ) : (
+<span
+  className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white"
+  style={{
+    backgroundColor: product.store?.primaryColor || "#96603C",
+  }}
+>      {product.store?.name?.charAt(0) ?? "?"}
+    </span>
+  )}
+
+  <p className="text-sm text-gray-500 dark:text-gray-400">
+    {product.store?.name}
+  </p>
+</div>
 
                     <h3 className="mt-1 font-semibold text-gray-900 dark:text-white">
                       {product.name}
                     </h3>
                   </div>
 
-                  <p className="mt-auto pt-4 font-bold text-gray-900 dark:text-white">
-                    {product.price}
-                    <span className="ms-2 text-sm font-normal text-gray-500 line-through">
-                      {product.oldPrice}
-                    </span>
-                  </p>
+   <div className="mt-auto pt-4">
+  <p className="font-bold text-gray-900 dark:text-white">
+  SP {Number(product.finalPrice ?? product.price).toFixed(2)}
+
+  {product.hasOffer && (
+    <span className="ms-2 text-sm font-normal text-gray-500 line-through">
+      SP {Number(product.price).toFixed(2)}
+    </span>
+  )}
+</p>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <span
+          key={star}
+          className={
+            star <=(product.ratingAvg ?? 0)
+              ? "text-amber-400"
+              : "text-gray-300"
+          }
+        >
+          ★
+        </span>
+      ))}
+    <span className="ms-2 text-sm text-gray-500 dark:text-gray-400">
+      ({product.ratingCount ?? 0})
+    </span>
+ <div
+      className="flex"
+      aria-label={`Rating: ${product.ratingAvg ?? 0} out of 5`}
+    >
+   
+  </div>
+</div>
+
                 </div>
               </div>
             </SwiperSlide>

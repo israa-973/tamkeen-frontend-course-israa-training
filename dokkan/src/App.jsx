@@ -23,7 +23,7 @@ function App() {
         }
       >
         <Route path="/" element={<Home t={t} language={language} dir={dir} />} />
-        <Route path="/stores" element={<StoresPage t={t} />} />
+        <Route path="/stores" element={<StoresPage t={t} language={language} />} />
         <Route path="/stores/:slug" element={<StorePage t={t} dir={dir} />} />
       </Route>
     </Routes>

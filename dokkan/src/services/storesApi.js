@@ -30,6 +30,20 @@ export function getStores(language = "ar") {
   });
 }
 
+export function getProducts(language = "ar") {
+  return fetch(`${API_BASE_URL}/api/products`, {
+  method: 'GET',
+  headers: {
+    'Accept-Language': language,
+  },
+}).then((res) => {
+  if (!res.ok) {
+    throw new Error(`Failed to load products: ${res.status}`)
+  }
+  return res.json()
+})
+}
+
 // One store's details
 export function getStoreDetails(slugOrId, language = "ar") {
   return fetch(`${API_BASE_URL}/api/stores/${slugOrId}`, {
@@ -39,6 +53,20 @@ export function getStoreDetails(slugOrId, language = "ar") {
   }).then((res) => {
     if (!res.ok) {
       throw new Error(`Failed to load store details: ${res.status}`);
+    }
+
+    return res.json();
+  });
+}
+
+export function getGovernorates(language = "ar") {
+  return fetch(`${API_BASE_URL}/api/meta`, {
+    headers: {
+      "Accept-Language": language,
+    },
+  }).then((res) => {
+    if (!res.ok) {
+      throw new Error(`Failed to load governorates: ${res.status}`);
     }
 
     return res.json();

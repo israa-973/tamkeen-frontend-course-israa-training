@@ -1,20 +1,25 @@
 import { Link } from "react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
+
 function StoreCard({ store, t }) {
   return (
-    <article className="relative overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-      {/* صورة الغلاف وشارة العروض */}
+    <article className="flex h-full flex-col relative overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+
       <div className="relative">
         {store.cover ? (
           <img
-            src={store.cover}
+            src={
+  store.cover?.startsWith("http")
+    ? store.cover
+    : `https://dokkan-back.tamkeen-dev.com${store.cover}`
+}
             alt={store.name}
             className="h-40 w-full object-cover"
           />
         ) : (
           <div className="flex h-40 items-center justify-center bg-stone-100 text-3xl font-bold text-brand dark:bg-gray-800">
-            {store.name?.charAt(0) || "؟"}
+            {store.name?.charAt(0)}
           </div>
         )}
 
@@ -27,7 +32,7 @@ function StoreCard({ store, t }) {
         
       </div>
 
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center gap-2">
           {store.logo ? (
           <img
@@ -37,10 +42,10 @@ function StoreCard({ store, t }) {
           />
         ) : (
           <span
-            className="bottom-3 inset-s-3 flex h-14 w-14 items-center justify-center rounded-full text-xl font-bold"
+            className="bottom-3 inset-s-3 flex h-14 w-14 items-center text-white justify-center rounded-full text-xl font-bold"
             style={{ backgroundColor: store.primaryColor || "#96603C" }}
           >
-            {store.name?.charAt(0) || "؟"}
+            {store.name?.charAt(0)}
           </span>
         )}
          <div>
@@ -71,7 +76,7 @@ function StoreCard({ store, t }) {
         {store.slug && (
           <Link
             to={`/stores/${store.slug}`}
-            className="mt-4 flex items-center text-sm font-bold text-brand hover:underline dark:text-primary"
+            className="mt-4 flex items-center text-sm font-bold text-dark dark:text-white hover:text-brand hover:underline dark:hover:text-primary"
           >
             {t.visitStore}
             <ArrowRightIcon className="ms-2 h-4 w-4 rtl:rotate-180" />
@@ -80,7 +85,7 @@ function StoreCard({ store, t }) {
       </div>
 
       <div
-        className="h-1"
+        className="h-1 mt-auto flex items-center"
         style={{ backgroundColor: store.primaryColor || "#96603C" }}
       />
     </article>

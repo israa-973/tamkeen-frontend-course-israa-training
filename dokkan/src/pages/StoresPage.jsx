@@ -1,203 +1,225 @@
 import { useEffect, useState } from "react";
-import { getStores } from "../services/storesApi";
+import {
+  getStores,
+  getCategories,
+  getGovernorates,
+} from "../services/storesApi";
 import StoreCard from "../components/StoreCard";
 import SearchInput from "../components/SearchInput";
-const StoresPage = ({ t }) => {
+
+function StoresPage({ t, language }) {
   const [stores, setStores] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [governorates, setGovernorates] = useState([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState("all");
+  const [selectedGovernorateId, setSelectedGovernorateId] = useState("all");
+  const [onlyWithOffers, setOnlyWithOffers] = useState(false);
   const [searchText, setSearchText] = useState("");
-
   const [sortBy, setSortBy] = useState("newest");
-  const [selectedCity, setSelectedCity] = useState("all");
-
-const [selectedCountry, setSelectedCountry] = useState("all");
-const countries = [
-  ...new Set(stores.map((store) => store.country).filter(Boolean)),
-];
-
-
-  
-
- useEffect(() => {
-  async function loadStores() {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const result = await getStores();
-
-      const storesForPage = result.data.map((vendor) => ({
-  id: vendor.id,
-  slug: vendor.slug,
-  name: vendor.shop_name,
-  description: vendor.description,
-  logo: vendor.logo,
-  productCount: vendor.product_count,
-  url: vendor.url,
-  city: vendor.city,
-  country: vendor.country,
-}));
-
-      setStores(storesForPage);
-    } catch (requestError) {
-      setError(requestError.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  loadStores();
-}, []);
-
-
 const filteredStores = stores.filter((store) => {
+  const matchesOffers = !onlyWithOffers || store.offersCount > 0;
+
   const matchesSearch = store.name
     .toLowerCase()
     .includes(searchText.trim().toLowerCase());
 
-  const matchesCity =
-    selectedCity === "all" || store.city === selectedCity;
+  const matchesCategory =
+    selectedCategoryId === "all" ||
+    String(store.categoryId) === String(selectedCategoryId);
 
-  const matchesCountry =
-    selectedCountry === "all" || store.country === selectedCountry;
-
-  return matchesSearch && matchesCity && matchesCountry;
-});
-
-
-const cities = [
-  ...new Set(
-    stores
-      .map((store) => store.city)
-      .filter(Boolean)
-  ),
-];
-  const sortedStores = [...filteredStores].sort((firstStore, secondStore) => {
-  if (sortBy === "name") {
-    return firstStore.name.localeCompare(secondStore.name);
-  }
-
-  return secondStore.id - firstStore.id;
-});
-
+  const matchesGovernorate =
+    selectedGovernorateId === "all" ||
+    String(store.governorateId) === String(selectedGovernorateId);
 
   return (
-    <section className="mx-auto w-full max-w-7xl">
-  <div className="mb-6">
-    <p className="text-sm text-stone-500 dark:text-gray-400">
-      {t.storeDirectory}
-    </p>
+    matchesSearch &&
+    matchesCategory &&
+    matchesOffers &&
+    matchesGovernorate
+  );
+});
 
-    <h1 className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">
-      {t.storesTitle}
-    </h1>
+const sortedStores = [...filteredStores].sort((storeA, storeB) => {
+  if (sortBy === "name") {
+    return storeA.name.localeCompare(storeB.name);
+  }
 
-    <p className="mt-2 text-sm text-stone-500 dark:text-gray-400">
-      {t.storesPageDescription}
-    </p>
-  </div>
+  if (sortBy === "products") {
+    return (storeB.productsCount ?? 0) - (storeA.productsCount ?? 0);
+  }
+
+  if (sortBy === "offers") {
+    return (storeB.offersCount ?? 0) - (storeA.offersCount ?? 0);
+  }
+
+  return new Date(storeB.createdAt) - new Date(storeA.createdAt);
+});
+
+  useEffect(() => {
+    // getStores
+    getStores(language)
+      .then((result) => {
+        setStores(result);
+      })
+      .catch((error) => {
+        console.error("تعذّر تحميل المتاجر:", error);
+        
+      });
+// getCategories
+      getCategories(language)
+      
+  .then((result) => {
+    setCategories(result);
+    
+  })
+  .catch((error) => {
+    console.error("تعذّر تحميل التصنيفات:", error);
+  });
+// getGovernorates
+  getGovernorates(language)
+  .then((result) => {
+    setGovernorates(result.governorates);
+  })
+  .catch((error) => {
+    console.error("تعذّر تحميل المحافظات:", error);
+  });
+  }, [language]);
+
+  return (
+  <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mb-7">
+      <p className="text-xs font-medium text-stone-500">
+        {t.storeDirectory}
+      </p>
+
+      <h1 className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">
+        {t.storesTitle}
+      </h1>
+
+      <p className="mt-2 text-sm text-stone-500 dark:text-gray-400">
+        {t.storesPageDescription}
+      </p>
+    </div>
 
     <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-<aside className="h-fit rounded-xl border border-stone-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
-  <h2 className="mb-4 font-bold text-gray-900 dark:text-white">
-    {t.filters}
-  </h2>
+      <aside className="rounded-xl border border-stone-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
+        <h2 className="mb-5 font-bold text-gray-900 dark:text-white">
+          {t.filters}
+        </h2>
 
-  <SearchInput
-    value={searchText}
-    onChange={setSearchText}
-    placeholder={t.storeSearchPlaceholder}
-    className="w-full"
-  />
+        <SearchInput
+          value={searchText}
+          onInput={setSearchText}
+          placeholder={t.storeSearchPlaceholder}
+          className="w-full"
+        />
 
-  <label className="mt-5 block">
-    <span className="mb-2 block text-sm font-semibold text-gray-900 dark:text-white">
-      {t.city}
-    </span>
+        <div className="mt-6">
+          <h3 className="mb-2 text-xs font-semibold text-gray-700 dark:text-gray-300">
+            {t.department}
+          </h3>
 
-    <select
-      value={selectedCity}
-      onChange={(event) => setSelectedCity(event.target.value)}
-      className="mt-1 w-full cursor-pointer rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-    >
-      <option value="all">{t.allCities}</option>
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryId("all")}
+              className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition ${
+                selectedCategoryId === "all"
+                  ? "bg-gray-900 font-semibold text-white dark:bg-white dark:text-gray-900"
+                  : "text-gray-700 hover:bg-stone-100 dark:text-gray-300 dark:hover:bg-gray-800"
+              }`}
+            >
+              <span>{t.all}</span>
+              <span>{stores.length}</span>
+              
+            </button>
 
-      {cities.map((city) => (
-        <option key={city} value={city}>
-          {city}
-        </option>
-      ))}
-    </select>
-  </label>
-  <label className="mt-5 block">
-  <span className="mb-2 block text-sm font-semibold text-gray-900 dark:text-white">
-    {t.country}
-  </span>
-
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setSelectedCategoryId(category.id)}
+                className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition ${
+                  String(selectedCategoryId) === String(category.id)
+                    ? "bg-gray-900 font-semibold text-white dark:bg-white dark:text-gray-900"
+                    : "text-gray-700 hover:bg-stone-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                }`}
+              >
+                <span>{category.name}</span>
+                <span className="text-xs opacity-70">
+                  {category.storesCount}
+                </span>
+              </button>
+            ))}
+          </div>
+                  <div className="mt-5">
+                    <span>{t.Governorates}</span>
   <select
-    value={selectedCountry}
-    onChange={(event) => setSelectedCountry(event.target.value)}
-    className="mt-1 w-full cursor-pointer rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+    id="governorate"
+    value={selectedGovernorateId}
+    onChange={(event) => setSelectedGovernorateId(event.target.value)}
+    className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
   >
-    <option value="all">{t.allCountries}</option>
+    <option value="all">{t.allGovernorates}</option>
 
-    {countries.map((country) => (
-      <option key={country} value={country}>
-        {country}
+    {governorates.map((governorate) => (
+      <option key={governorate.id} value={governorate.id}>
+        {governorate.name}
       </option>
     ))}
   </select>
+</div>
+
+<div className="mt-5 ">
+              <label className="w-full flex justify-between items-center rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+  <span>{t.storesWithOffers}</span>
+  <input
+    type="checkbox"
+    checked={onlyWithOffers}
+    onChange={(event) => setOnlyWithOffers(event.target.checked)}
+    className="h-4 w-4 accent-brand"
+  />
 </label>
-</aside>
-    <div>
-      <div className="mb-4 flex min-h-10 flex-wrap items-center justify-between gap-3">
-  <p className="text-sm text-stone-600 dark:text-gray-300">
+</div>
+        </div>
+      </aside>
+
+      <section>
+        <div className="mb-4 flex items-center justify-between">
+  <p className="text-sm text-stone-500 dark:text-gray-400">
     {t.storeResultsCount.replace(
       "{count}",
       String(filteredStores.length)
     )}
   </p>
 
-  
-
-  <label className="flex items-center gap-2 text-sm text-stone-600 dark:text-gray-300">
-    <span>{t.sortBy}</span>
-
-    <select
-      value={sortBy}
-      onChange={(event) => setSortBy(event.target.value)}
-      className="cursor-pointer rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-    >
-      <option value="newest">{t.newest}</option>
-      <option value="name">{t.sortByName}</option>
-    </select>
-  </label>
+  <select
+    value={sortBy}
+    onChange={(event) => setSortBy(event.target.value)}
+    className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
+  >
+    <option value="newest">Newest</option>
+    <option value="name">Name</option>
+    <option value="products">Products</option>
+    <option value="offers">Offers</option>
+  </select>
 </div>
 
-      {loading ? (
-        <p className="py-10 text-center text-sm text-stone-600 dark:text-gray-300">
-          {t.loadingStores}
-        </p>
-      ) : error ? (
-        <p className="py-10 text-center text-sm text-red-600">
-          {error}
-        </p>
-        ) : sortedStores.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {sortedStores.map((store) => (
-  <StoreCard key={store.id} store={store} t={t} />
-))}
-        </div>
-      ) : (
-        <p className="py-10 text-center text-sm text-stone-600 dark:text-gray-300">
-          {t.noStoresFound}
-        </p>
-      )}
-    </div>
+        {sortedStores.length > 0 ? (
+  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {sortedStores.map((store) => (
+      <StoreCard key={store.id} store={store} t={t} />
+    ))}
   </div>
-</section>
-  );
-};
+) : (
+  <p className="py-10 text-center text-sm text-stone-500 dark:text-gray-400">
+    {t.noStoresFound}
+  </p>
+)}
+      </section>
+    </div>
+  </main>
+);
+}
 
 export default StoresPage;
