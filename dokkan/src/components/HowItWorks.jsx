@@ -1,13 +1,32 @@
-const HowItWorks = ({ eyebrow, title, steps }) => {
+import { useLanguage } from "../context/LanguageContext";
+
+const HowItWorks = () => {
+  const { t } = useLanguage();
+
+  const steps = [
+    {
+      title: t.stepOneTitle,
+      description: t.stepOneText,
+    },
+    {
+      title: t.stepTwoTitle,
+      description: t.stepTwoText,
+    },
+    {
+      title: t.stepThreeTitle,
+      description: t.stepThreeText,
+    },
+  ];
+
   return (
     <section className="mx-auto mt-12 w-full max-w-7xl">
       <div className="mb-5">
         <p className="text-xs font-bold uppercase tracking-widest text-brand dark:text-primary">
-          {eyebrow}
+          {t.howItWorksEyebrow}
         </p>
 
         <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
-          {title}
+          {t.howItWorksTitle}
         </h2>
       </div>
 

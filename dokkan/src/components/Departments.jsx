@@ -1,6 +1,12 @@
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
+import { useLanguage } from '../context/LanguageContext'
+import { imageURL } from '../services/storesApi'
 
-const Departments = ({ title, linkLabel, countLabel, items }) => {
+const Departments = ({ items }) => {
+  const { t } = useLanguage()
+  const title = t.departmentsTitle
+  const linkLabel = t.departmentsLink
+  const countLabel = t.departmentsLabel
   return (
     <section className="mx-auto mt-12 max-w-7xl">
       <div className="flex items-center justify-between">
@@ -25,7 +31,7 @@ const Departments = ({ title, linkLabel, countLabel, items }) => {
             className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 hover:border-gray-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
           >
             {image ? (
-              <img src={image} alt="" className="h-40 w-full object-cover" />
+              <img src={imageURL(image)} alt="" className="h-40 w-full object-cover" />
             ) : (
               <div className="flex h-40 items-center justify-center bg-cream dark:bg-gray-800">
                 <Icon className="h-20 w-20 text-brand dark:text-primary" />

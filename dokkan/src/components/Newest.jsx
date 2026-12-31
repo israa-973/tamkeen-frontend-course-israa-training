@@ -7,17 +7,17 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import AddToCartButton from "./AddToCartButton";
+import { useLanguage } from "../context/LanguageContext";
+import { useCart } from "../context/CartContext";
+import { imageURL } from "../services/storesApi";
 
 const Newest = ({
   title,
   description,
   products = [],
-  dir = "ltr",
-  t,
-  addToCart,
-  removeFromCart,
-  getCartQuantity,
 }) => {
+  const { t, dir } = useLanguage();
+  const { addToCart, removeFromCart, getCartQuantity } = useCart();
 
   const [favoriteIds, setFavoriteIds] = useState([]);
 
@@ -75,11 +75,7 @@ const newestProducts = [...products].sort(
               <div className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
                 <div className="relative">
                   <img
-  src={
-    product.image?.startsWith("http")
-      ? product.image
-      : `https://dokkan-back.tamkeen-dev.com${product.image}`
-  }
+  src={imageURL(product.image)}
   alt={product.name}
   className="h-48 w-full object-cover"
 />
@@ -96,8 +92,8 @@ const newestProducts = [...products].sort(
                   {product.hasOffer && (
   <span className="absolute inset-s-3 top-3 rounded-lg bg-red-500 px-3 py-1 text-xs font-bold text-white">
     {product.discountPercent
-      ? `${t.discount} ${product.discountPercent}%`
-      : t.specialOffer}
+? t.discountPercent.replace("{percent" , String(product.discountPercent))
+: t.specialOffer}
   </span>
 )}
 
@@ -133,11 +129,7 @@ const newestProducts = [...products].sort(
                     <div className="mb-2 flex items-center gap-2">
   {product.store?.logo ? (
     <img
-      src={
-        product.store.logo.startsWith("http")
-          ? product.store.logo
-          : `https://dokkan-back.tamkeen-dev.com${product.store.logo}`
-      }
+      src={imageURL(product.store.logo)}
       alt=""
       className="h-7 w-7 rounded-full border border-gray-200 object-cover dark:border-gray-700"
     />

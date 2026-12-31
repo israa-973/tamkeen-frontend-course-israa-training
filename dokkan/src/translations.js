@@ -197,7 +197,36 @@ openingHours: "ساعات العمل",
 // addToCart
 addToCart: "أضف إلى السلة",
 removeFromCart: "أنقص قطعة من السلة",
-
+// misc
+storeDeals: "عروض المتجر",
+storeDealsDescription: "عروض حالية من هذا المتجر",
+discountPercent: "خصم {percent}%",
+sortByProducts: "المنتجات",
+sortByOffers: "العروض",
+pageNotFoundTitle: "الصفحة غير موجودة",
+pageNotFoundText: "عذراً، الصفحة التي تبحث عنها غير موجودة.",
+backToHome: "العودة للرئيسية",
+// auth forms
+firstName: "الاسم الأول",
+lastName: "اسم العائلة",
+password: "كلمة المرور",
+createAccount: "إنشاء حساب",
+// misc
+storeDeals: "Store deals",
+storeDealsDescription: "Current deals from this store",
+discountPercent: "{percent}% off",
+sortByProducts: "Products",
+sortByOffers: "Offers",
+pageNotFoundTitle: "Page not found",
+pageNotFoundText: "Sorry, the page you are looking for does not exist.",
+backToHome: "Back to home",
+// auth forms
+firstName: "First name",
+lastName: "Last name",
+password: "Password",
+createAccount: "Create account",
+// العربية
+discountPercent: "خصم {percent}%",
   },
 
 
@@ -393,6 +422,7 @@ openingHours: "Opening hours",
 // addToCart
 addToCart: "Add to cart",
 removeFromCart: "Remove one from cart",
+discountPercent: "{percent}% off",
   },
 };
 

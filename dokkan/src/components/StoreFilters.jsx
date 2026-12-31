@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import SearchInput from "../components/SearchInput";
 import StoreCard from "./StoreCard";
+import { useLanguage } from "../context/LanguageContext";
 
-function StoreFilters({ categories, stores, t }) {
+function StoreFilters({ categories, stores }) {
+  const { t } = useLanguage();
   const [searchText, setSearchText] = useState("");
   const [debouncedSearchText, setDebouncedSearchText] = useState("");
   useEffect(() => {
@@ -92,7 +94,7 @@ function StoreFilters({ categories, stores, t }) {
       <div className="mt-3 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {matchingStores.length > 0 ? (
           matchingStores.map((store) => (
-            <StoreCard key={store.id} store={store} t={t} />
+            <StoreCard key={store.id} store={store} />
           ))
         ) : (
           <p className="col-span-full py-10 text-center">

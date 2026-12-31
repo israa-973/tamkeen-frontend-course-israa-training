@@ -1,19 +1,17 @@
 import { Link } from "react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { useLanguage } from "../context/LanguageContext";
+import { imageURL } from "../services/storesApi";
 
-
-function StoreCard({ store, t }) {
+function StoreCard({ store }) {
+  const { t } = useLanguage();
   return (
     <article className="flex h-full flex-col relative overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-gray-700 dark:bg-gray-900">
 
       <div className="relative">
         {store.cover ? (
           <img
-            src={
-  store.cover?.startsWith("http")
-    ? store.cover
-    : `https://dokkan-back.tamkeen-dev.com${store.cover}`
-}
+            src={imageURL(store.cover)}
             alt={store.name}
             className="h-40 w-full object-cover"
           />
@@ -36,7 +34,7 @@ function StoreCard({ store, t }) {
         <div className="flex items-center gap-2">
           {store.logo ? (
           <img
-            src={store.logo}
+            src={imageURL(store.logo)}
             alt={store.name}
             className="bottom-3 inset-s-3 h-14 w-14 rounded-full bg-white object-contain p-1"
           />

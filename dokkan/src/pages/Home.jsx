@@ -6,20 +6,8 @@ import Newest from "../components/Newest";
 import PromoBanners from '../components/PromoBanners'
 import HowItWorks from "../components/HowItWorks"
 import StoreFilters from "../components/StoreFilters";
-
-import { useCart } from "../context/CartContext";
-
-// images
-import familyBannerImage from '../assets/images/familyBannerImage.png'
-import sellerBannerImage from '../assets/images/sellerBannerImage.png'
-
-import {
-  TagIcon,
-  TruckIcon,
-  ShieldCheckIcon,
-  TicketIcon,
-  ShoppingCartIcon,
-} from '@heroicons/react/24/outline'
+import { useLanguage } from "../context/LanguageContext";
+import { ShoppingCartIcon } from "@heroicons/react/24/outline";
 
 import { useEffect, useState } from "react";
 
@@ -30,8 +18,8 @@ import {
 } from "../services/storesApi";
 
 
-const Home = ({ t, language, dir }) => {
-  const { addToCart, removeFromCart, getCartQuantity } = useCart();
+const Home = () => {
+  const { t, language } = useLanguage();
 
   const [categories, setCategories] = useState([]);
   const [stores, setStores] = useState([]);
@@ -47,28 +35,8 @@ useEffect(() => {
   getStores(language)
     .then((data) => {
 
-const storesForFilters = data.map((store) => ({
-  id: store.id,
-  name: store.name,
-  description: store.description,
-  logo: store.logo
-    ? `https://dokkan-back.tamkeen-dev.com${store.logo}`
-    : null,
-  cover: store.cover
-    ? `https://dokkan-back.tamkeen-dev.com${store.cover}`
-    : null,
-  productCount: store.productsCount,
-  offersCount: store.offersCount,
-  slug: store.slug,
-  categoryId: store.categoryId,
-  categoryName: store.category?.name,
-  primaryColor: store.primaryColor,
-  city: store.city,
-}));
 
-setStores(storesForFilters);
-
-
+setStores(data);
     })
     .catch((err) => {
       console.error("Stores request failed:", err);
@@ -92,7 +60,6 @@ useEffect(() => {
 useEffect(() => {
   getProducts(language)
     .then((result) => {
-      console.log("استجابة المنتجات:", result);
       setProducts(
   result.filter((product) => product.hasOffer || product.stock === 0)
 );
@@ -106,121 +73,42 @@ useEffect(() => {
 const departmentItems = categories.slice(0, 4).map((category) => ({
   title: category.name,
   count: category.storesCount,
-  image: category.cover
-    ? `https://dokkan-back.tamkeen-dev.com${category.cover}`
-    : null,
+  image: category.cover,
   icon: ShoppingCartIcon,
 }));
 
+if (loading) {
+   return <p className="mx-auto max-w-7xl py-10">{t.loadingStores}</p>;
+}
+if (error) {
+   return <p className="mx-auto max-w-7xl py-10 text-red-600">{error}</p>;
+}
 
   return (<>
-    <Hero
-      eyebrow={t.heroEyebrow}
-      title={t.heroTitle}
-      description={t.heroDescription}
-      dealsButton={t.dealsButton}
-      storesButton={t.storesButton}
-      searchPlaceholder={t.searchPlaceholder}
-      stats={[
-        { value: 5, label: t.statsStores },
-        { value: 45, label: t.statsProducts },
-        { value: 20, label: t.statsDeals },
-      ]}
-    />
-<Features
-  items={[
-    {
-      id: "cash",
-      title: t.featureCashTitle,
-      description: t.featureCashText,
-      icon: TagIcon,
-    },
-    {
-      id: "delivery",
-      title: t.featureDeliveryTitle,
-      description: t.featureDeliveryText,
-      icon: TruckIcon,
-    },
-    {
-      id: "stores",
-      title: t.featureStoresTitle,
-      description: t.featureStoresText,
-      icon: ShieldCheckIcon,
-    },
-    {
-      id: "offers",
-      title: t.featureOffersTitle,
-      description: t.featureOffersText,
-      icon: TicketIcon,
-    },
-  ]}
-/>
-<Departments
-  title={t.departmentsTitle}
-  linkLabel={t.departmentsLink}
-  countLabel={t.storesLabel}
-  items={departmentItems}
-/>
+    <Hero />
+<Features />
+<Departments items={departmentItems} />
 
 <Deals
   title={t.dealsTitle}
   description={t.dealsDescription}
-  dir={dir}
-  t={t}
-  addToCart={addToCart}
-  removeFromCart={removeFromCart}
-  getCartQuantity={getCartQuantity}
   products={products.filter((product) => product.hasOffer)}
 />
 
 <StoreFilters
   categories={categories}
   stores={stores}
-  t={t}
 />
 
 <Newest
   title={t.newProductsTitle}
   description={t.newProductsDescription}
-  dir={dir}
-  t={t}
-  addToCart={addToCart}
-  removeFromCart={removeFromCart}
-  getCartQuantity={getCartQuantity}
   products={products}
 />
 
-<PromoBanners
-  familyDesc={t.familyBannerDesc}
-  familyTitle={t.familyBannerTitle}
-  familyText={t.familyBannerText}
-  familyButton={t.familyBannerButton}
-  familyImage={familyBannerImage}
-  sellerDesc={t.sellerBannerDesc}
-  sellerTitle={t.sellerBannerTitle}
-  sellerText={t.sellerBannerText}
-  sellerButton={t.sellerBannerButton}
-  sellerImage={sellerBannerImage}
-/>
+<PromoBanners />
 
-<HowItWorks
-  eyebrow={t.howItWorksEyebrow}
-  title={t.howItWorksTitle}
-  steps={[
-    {
-      title: t.stepOneTitle,
-      description: t.stepOneText,
-    },
-    {
-      title: t.stepTwoTitle,
-      description: t.stepTwoText,
-    },
-    {
-      title: t.stepThreeTitle,
-      description: t.stepThreeText,
-    },
-  ]}
-/>
+<HowItWorks />
   </>
   );
 };

@@ -1,6 +1,13 @@
 const API_BASE_URL = "https://dokkan-back.tamkeen-dev.com";
 
-// Categories
+// image url
+export function imageURL(path) {
+if (!path) return null
+return path.startsWith("http") ? path : `${API_BASE_URL}${path}`
+}
+
+
+// get Categories
 export function getCategories(language = "ar") {
   return fetch(`${API_BASE_URL}/api/categories`, {
     headers: {
@@ -15,7 +22,7 @@ export function getCategories(language = "ar") {
   });
 }
 
-// Stores list
+// get Stores
 export function getStores(language = "ar") {
   return fetch(`${API_BASE_URL}/api/stores`, {
     headers: {
@@ -30,6 +37,7 @@ export function getStores(language = "ar") {
   });
 }
 
+// get Products
 export function getProducts(language = "ar") {
   return fetch(`${API_BASE_URL}/api/products`, {
   method: 'GET',
@@ -44,7 +52,7 @@ export function getProducts(language = "ar") {
 })
 }
 
-// One store's details
+// get StoreDetails
 export function getStoreDetails(slugOrId, language = "ar") {
   return fetch(`${API_BASE_URL}/api/stores/${slugOrId}`, {
     headers: {
@@ -59,6 +67,7 @@ export function getStoreDetails(slugOrId, language = "ar") {
   });
 }
 
+// get Governorates
 export function getGovernorates(language = "ar") {
   return fetch(`${API_BASE_URL}/api/meta`, {
     headers: {

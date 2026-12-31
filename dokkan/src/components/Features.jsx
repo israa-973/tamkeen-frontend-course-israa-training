@@ -1,4 +1,35 @@
-const Features = ({ items = [] }) => {
+import { TagIcon, TruckIcon, ShieldCheckIcon, TicketIcon } from "@heroicons/react/24/outline"
+import { useLanguage } from "../context/LanguageContext"
+
+const Features = () => {
+  const { t } = useLanguage()
+
+  const items = [
+    {
+      id: "cash",
+      title: t.featureCashTitle,
+      description: t.featureCashText,
+      icon: TagIcon,
+    },
+    {
+      id: "delivery",
+      title: t.featureDeliveryTitle,
+      description: t.featureDeliveryText,
+      icon: TruckIcon,
+    },
+    {
+      id: "stores",
+      title: t.featureStoresTitle,
+      description: t.featureStoresText,
+      icon: ShieldCheckIcon,
+    },
+    {
+      id: "offers",
+      title: t.featureOffersTitle,
+      description: t.featureOffersText,
+      icon: TicketIcon,
+    },
+  ]
   
   return (
         <section className="mx-auto mt-8 grid max-w-7xl sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-stone-200 bg-white dark:border-gray-700 dark:bg-gray-900">

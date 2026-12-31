@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import translations from "../translations";
 
 const LanguageContext = createContext(null);
 export const LanguageProvider = ({ children }) => {
@@ -8,6 +9,7 @@ return savedLanguage === "en" ? "en" : "ar"
   });
   const isArabic = language === "ar";
   const dir = isArabic ? "rtl" : "ltr";
+  const t = translations[language];
   const toggleLanguage = () => {
     setLanguage((currentLanguage) => 
         currentLanguage === "ar" ? "en" : "ar"
@@ -22,7 +24,7 @@ return savedLanguage === "en" ? "en" : "ar"
 
   return (
     <LanguageContext.Provider 
-    value={{language, isArabic, dir, toggleLanguage}}>
+    value={{language, isArabic, dir, t, toggleLanguage}}>
         {children}
         </LanguageContext.Provider>
         

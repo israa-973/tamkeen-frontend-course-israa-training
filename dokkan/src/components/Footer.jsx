@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import ButtonLink from "../components/ButtonLink"
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -7,8 +8,30 @@ import {
   MapPinIcon,
 } from "@heroicons/react/24/outline";
 
-const Footer = ({ t }) => {
-  const {toggleLanguage} = useLanguage()
+
+  const LinkList = ({ title, links }) => (
+  <div>
+    <h3 className="mb-3 text-sm font-bold text-gray-900 dark:text-white">
+{title}
+    </h3>
+
+    <ul className="space-y-2.5">
+      {links.map((link) => (
+        <li key={link.label}>
+          <a
+          href="{link.href}"
+          className="text-sm text-gray-600 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-gray-300 dark:hover:text-primary">
+            {link.label}
+          </a>
+        </li>
+      ))
+}
+    </ul>
+  </div>
+  );
+
+  const Footer = () => {
+    const { t, toggleLanguage } = useLanguage()
   const shopLinks = [
     { label: t.footerDepartments, href: "#departments" },
     { label: t.footerDeals, href: "#deals" },
@@ -28,27 +51,6 @@ const Footer = ({ t }) => {
     { label: t.footerVendorDashboard, href: "#vendor-dashboard" },
   ];
 
-  const LinkList = ({ title, links }) => (
-    <div>
-      <h3 className="mb-3 text-sm font-bold text-gray-900 dark:text-white">
-        {title}
-      </h3>
-
-      <ul className="space-y-2.5">
-        {links.map((link) => (
-          <li key={link.label}>
-            <a
-              href={link.href}
-              className="text-sm text-gray-600 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-gray-300 dark:hover:text-primary"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-
   return (
     <footer className="mt-16 border-t border-gray-200 bg-white py-8 dark:border-gray-800 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl p-6">
@@ -65,14 +67,14 @@ const Footer = ({ t }) => {
         </div>
         <div className="grid lg:grid-cols-3">
          <div className="mb-8 lg:col-span-1 md:col-span-3">
-            <a href="/" aria-label={t.brand} className="flex items-center">
+            <Link to="/" aria-label={t.brand} className="flex items-center">
         <img src={t.logoLight} alt={t.brand} className="h-9 w-auto dark:hidden" />
         <img
           src={t.logoDark}
           alt={t.brand}
           className="hidden h-9 w-auto dark:inline"
         />
-      </a>
+      </Link>
 
             <p className="mt-3 text-gray-600 dark:text-gray-300">
               {t.footerTagline}

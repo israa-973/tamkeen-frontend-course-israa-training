@@ -6,8 +6,10 @@ import {
 } from "../services/storesApi";
 import StoreCard from "../components/StoreCard";
 import SearchInput from "../components/SearchInput";
+import { useLanguage } from "../context/LanguageContext";
 
-function StoresPage({ t, language }) {
+function StoresPage() {
+    const{ t, language } = useLanguage();
   const [stores, setStores] = useState([]);
   const [categories, setCategories] = useState([]);
   const [governorates, setGovernorates] = useState([]);
@@ -198,17 +200,17 @@ const sortedStores = [...filteredStores].sort((storeA, storeB) => {
     onChange={(event) => setSortBy(event.target.value)}
     className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
   >
-    <option value="newest">Newest</option>
-    <option value="name">Name</option>
-    <option value="products">Products</option>
-    <option value="offers">Offers</option>
+    <option value="newest">{t.newest}</option>
+    <option value="name">{t.sortByName}</option>
+    <option value="products">{t.sortByProducts}</option>
+    <option value="offers">{t.sortByOffers}</option>
   </select>
 </div>
 
         {sortedStores.length > 0 ? (
   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     {sortedStores.map((store) => (
-      <StoreCard key={store.id} store={store} t={t} />
+      <StoreCard key={store.id} store={store} />
     ))}
   </div>
 ) : (

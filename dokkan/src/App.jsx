@@ -1,30 +1,24 @@
 import { Route, Routes } from "react-router";
 import Home from "./pages/Home";
-import translations from "./translations";
-import { useLanguage } from "./context/LanguageContext";
 import StoresPage from "./pages/StoresPage";
-import MainLayout from "./layouts/MainLayout";
 import StorePage from "./pages/StorePage";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import NotFound from "./pages/NotFound"
+import MainLayout from "./layouts/MainLayout";
+
 
 function App() {
-  const { language, dir } = useLanguage();
-  const t = translations[language];
   
-
   return (
     <Routes>
-      <Route
-        element={
-          <MainLayout
-            t={t}
-            language={language}
-            dir={dir}
-          />
-        }
-      >
-        <Route path="/" element={<Home t={t} language={language} dir={dir} />} />
-        <Route path="/stores" element={<StoresPage t={t} language={language} />} />
-        <Route path="/stores/:slug" element={<StorePage t={t} dir={dir} />} />
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/stores" element={<StoresPage />} />
+        <Route path="/stores/:slug" element={<StorePage />} />
+        <Route path="/signup" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

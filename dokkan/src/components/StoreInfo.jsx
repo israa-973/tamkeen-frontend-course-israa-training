@@ -1,4 +1,8 @@
-const StoreInfo = ({ store, t }) => {
+import { useLanguage } from "../context/LanguageContext";
+
+const StoreInfo = ({ store }) => {
+  const { t } = useLanguage();
+
   return (
     <section className="mx-auto mt-8 grid max-w-7xl gap-4 md:grid-cols-2">
       <article className="rounded-xl border border-stone-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
